@@ -26,7 +26,7 @@ from scipy.signal import resample
 
 from src.data.manifest_signals import CanonicalSignalStore
 from src.data.week2_manifest import validate_canonical_manifest
-from src.evaluation.ecg_fm_matrix import DEFAULT_DATASETS, parse_named_paths
+from src.evaluation.common import DEFAULT_DATASETS, parse_named_paths
 
 
 DEVELOPMENT_SPLITS = ("train", "validation")

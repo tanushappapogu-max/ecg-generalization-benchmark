@@ -1,20 +1,30 @@
 [build-system]
-requires = ["setuptools>=69"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "ecg-generalization-benchmark"
 version = "0.1.0"
 description = "Cross-dataset ECG generalization benchmark data and evaluation utilities."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [
     "numpy>=1.26",
     "pandas>=2.1",
+    "requests",
 ]
 
 [project.optional-dependencies]
 parquet = ["pyarrow>=15"]
 test = ["pytest>=8"]
+analysis = [
+    "matplotlib",
+    "seaborn",
+    "scikit-learn>=1.4",
+    "scipy>=1.11",
+]
 train = [
     "h5py>=3.10",
     "huggingface-hub>=0.24",
@@ -23,6 +33,11 @@ train = [
     "torch>=2.2",
     "wfdb>=4.1",
 ]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src", "src.*"]
+namespaces = false
 
 [tool.pytest.ini_options]
 addopts = "-ra"

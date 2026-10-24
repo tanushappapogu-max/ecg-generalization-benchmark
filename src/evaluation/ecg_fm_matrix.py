@@ -21,6 +21,7 @@ from torch import nn
 
 try:
     from src.data.week2_manifest import validate_canonical_manifest
+    from src.evaluation.common import DEFAULT_DATASETS, parse_named_paths
     from src.models.ecg_fm import ECGFMClassifier
     from src.training.ecg_fm_pipeline import (
         CLASS_NAMES,
@@ -35,6 +36,7 @@ except ModuleNotFoundError:
 
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     from src.data.week2_manifest import validate_canonical_manifest
+    from src.evaluation.common import DEFAULT_DATASETS, parse_named_paths
     from src.models.ecg_fm import ECGFMClassifier
     from src.training.ecg_fm_pipeline import (
         CLASS_NAMES,
@@ -44,24 +46,6 @@ except ModuleNotFoundError:
         evaluate,
         seed_everything,
     )
-
-
-DEFAULT_DATASETS = ("ptbxl", "cpsc2018", "georgia", "mimic_iv", "code_ii")
-
-
-def parse_named_paths(values: Sequence[str]) -> dict[str, Path]:
-    """Parse repeatable ``DATASET=PATH`` command-line values."""
-
-    result: dict[str, Path] = {}
-    for value in values:
-        name, separator, path = value.partition("=")
-        if not separator or not name.strip() or not path.strip():
-            raise ValueError(f"Expected DATASET=PATH, got {value!r}")
-        key = name.strip()
-        if key in result:
-            raise ValueError(f"Duplicate path for dataset {key!r}")
-        result[key] = Path(path).expanduser()
-    return result
 
 
 def matrix_from_long(rows: pd.DataFrame, datasets: Sequence[str]) -> pd.DataFrame:

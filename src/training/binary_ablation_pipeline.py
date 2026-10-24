@@ -36,6 +36,7 @@ try:
         build_binary_manifest,
     )
     from src.data.week2_manifest import LABEL_COLUMNS
+    from src.evaluation.common import ARCHITECTURES
     from src.models.ecg_fm import ECGFMClassifier, describe_parameter_policy
     from src.models.inception_time import InceptionTime1D
     from src.training.baseline_pipeline import build_baseline_model
@@ -51,13 +52,13 @@ except ModuleNotFoundError:
         build_binary_manifest,
     )
     from src.data.week2_manifest import LABEL_COLUMNS
+    from src.evaluation.common import ARCHITECTURES
     from src.models.ecg_fm import ECGFMClassifier, describe_parameter_policy
     from src.models.inception_time import InceptionTime1D
     from src.training.baseline_pipeline import build_baseline_model
     from src.training.ecg_fm_pipeline import ECGManifestDataset, _loader, seed_everything
 
 
-ARCHITECTURES = ("ecg_fm", "inception_time", "resnet1d", "transformer")
 BINARY_IMPLEMENTATION_VERSION = "binary-four-architectures-v2-recording-adapter"
 
 

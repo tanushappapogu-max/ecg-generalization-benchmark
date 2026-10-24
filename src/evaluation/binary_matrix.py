@@ -22,7 +22,13 @@ from torch import nn
 
 try:
     from src.data.binary_ablation import BINARY_DEFINITION_VERSION, build_binary_manifest
-    from src.evaluation.ecg_fm_matrix import DEFAULT_DATASETS, parse_named_paths
+    from src.evaluation.common import (
+        ARCHITECTURES,
+        DEFAULT_DATASETS,
+        compare_gaps,
+        generalization_gap,
+        parse_named_paths,
+    )
     from src.training.binary_ablation_pipeline import (
         BINARY_IMPLEMENTATION_VERSION,
         build_model,
@@ -34,7 +40,13 @@ except ModuleNotFoundError:
 
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     from src.data.binary_ablation import BINARY_DEFINITION_VERSION, build_binary_manifest
-    from src.evaluation.ecg_fm_matrix import DEFAULT_DATASETS, parse_named_paths
+    from src.evaluation.common import (
+        ARCHITECTURES,
+        DEFAULT_DATASETS,
+        compare_gaps,
+        generalization_gap,
+        parse_named_paths,
+    )
     from src.training.binary_ablation_pipeline import (
         BINARY_IMPLEMENTATION_VERSION,
         build_model,
@@ -43,52 +55,7 @@ except ModuleNotFoundError:
     from src.training.ecg_fm_pipeline import ECGManifestDataset, _loader, seed_everything
 
 
-DEFAULT_ARCHITECTURES = ("ecg_fm", "inception_time", "resnet1d", "transformer")
-
-
-def generalization_gap(rows: pd.DataFrame, metric: str) -> dict[str, float | int]:
-    """Summarize diagonal and off-diagonal AUROC from completed cells only."""
-
-    required = {"source_dataset", "target_dataset", "status", metric}
-    missing = sorted(required - set(rows.columns))
-    if missing:
-        raise ValueError(f"Matrix rows are missing columns: {missing}")
-    complete = rows.loc[rows["status"].eq("COMPLETE")].copy()
-    complete[metric] = pd.to_numeric(complete[metric], errors="coerce")
-    complete = complete.loc[complete[metric].notna()]
-    diagonal = complete.loc[
-        complete["source_dataset"].eq(complete["target_dataset"]), metric
-    ]
-    cross = complete.loc[
-        complete["source_dataset"].ne(complete["target_dataset"]), metric
-    ]
-    diagonal_mean = float(diagonal.mean()) if len(diagonal) else math.nan
-    cross_mean = float(cross.mean()) if len(cross) else math.nan
-    gap = (
-        diagonal_mean - cross_mean
-        if math.isfinite(diagonal_mean) and math.isfinite(cross_mean)
-        else math.nan
-    )
-    return {
-        "completed_in_domain_cells": int(len(diagonal)),
-        "completed_cross_dataset_cells": int(len(cross)),
-        "mean_in_domain_auroc": diagonal_mean,
-        "mean_cross_dataset_auroc": cross_mean,
-        "generalization_gap": gap,
-    }
-
-
-def compare_gaps(five_label_gap: float, binary_gap: float) -> dict[str, float]:
-    absolute = five_label_gap - binary_gap
-    percentage = (
-        100.0 * absolute / five_label_gap
-        if math.isfinite(five_label_gap) and five_label_gap != 0
-        else math.nan
-    )
-    return {
-        "absolute_gap_disappearance": absolute,
-        "percent_gap_disappearance": percentage,
-    }
+DEFAULT_ARCHITECTURES = ARCHITECTURES
 
 
 def _write_predictions(path: Path, result: dict[str, Any]) -> None:

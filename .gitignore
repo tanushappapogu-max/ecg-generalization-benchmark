@@ -5,6 +5,8 @@ __pycache__/
 .mypy_cache/
 .venv/
 *.egg-info/
+build/
+dist/
 
 # Raw ECG data and generated intermediate arrays are local/Drive artifacts.
 data/raw/
@@ -27,12 +29,34 @@ data/manifests/ecg_fm_checkpoint_qc.json
 # Local notebook checkpoints and OS metadata.
 .ipynb_checkpoints/
 .DS_Store
+.env
+.env.*
+!.env.example
 
 # Local rendering, inspection, and package-build artifacts.
 .tmp-*/
 tmp/
 **/node_modules/
 *.inspect.ndjson
+.codex_poster_work/
+output/
+code15/*.zip
+code15/*.h5
+code15/*.hdf5
+
+# LaTeX compilation products; source figures remain versioned.
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+paper_submission/**/main.pdf
 
 # Rebuildable caches and packaged submission copies.
 paper_submission/__pycache__/

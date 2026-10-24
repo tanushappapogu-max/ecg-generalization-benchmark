@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Generate the four submission figures from audited result tables."""
+"""Regenerate the current manuscript figures from checked-in result tables."""
 
+import argparse
 from pathlib import Path
 
 import matplotlib as mpl
@@ -10,10 +11,13 @@ import numpy as np
 import pandas as pd
 import seaborn as sns
 
+from generate_methods_figure import create_methods_figure
+
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = Path(__file__).resolve().parent / "figures"
-OUT.mkdir(parents=True, exist_ok=True)
+OUT = Path(__file__).resolve().parent / "ai4biosig2026" / "figures"
+WRITE_PNG = False
+matrix_long: pd.DataFrame
 
 PALETTE = {
     "navy": "#053351",
@@ -74,15 +78,11 @@ sns.set_style("whitegrid", {"grid.color": PALETTE["grid"]})
 
 
 def save(fig: plt.Figure, stem: str) -> None:
-    fig.savefig(OUT / f"{stem}.pdf", bbox_inches="tight")
-    fig.savefig(OUT / f"{stem}.png", dpi=300, bbox_inches="tight")
+    fig.savefig(OUT / f"{stem}.pdf", bbox_inches="tight",
+                metadata={"CreationDate": None, "ModDate": None})
+    if WRITE_PNG:
+        fig.savefig(OUT / f"{stem}.png", dpi=300, bbox_inches="tight")
     plt.close(fig)
-
-
-matrix_long = pd.read_csv(
-    ROOT / "analysis_outputs/reviewer_posthoc_binary/posthoc_binary_matrix_long.csv"
-)
-matrix_long = matrix_long.loc[matrix_long["aggregation"].eq("max_abnormal")].copy()
 
 
 def heatmaps() -> None:
@@ -147,8 +147,9 @@ def generalization_summary() -> None:
     fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.0))
     fig.subplots_adjust(left=0.09, right=0.975, bottom=0.17, top=0.86, wspace=0.30)
     ax = axes[0]
-    left_offsets = {"resnet1d": 0.0026, "inception_time": -0.0024, "ecg_fm": 0.0012, "transformer": 0.0}
-    for architecture in ARCH_ORDER:
+    from_scratch = ["resnet1d", "inception_time", "transformer"]
+    left_offsets = {"resnet1d": 0.0026, "inception_time": -0.0024, "transformer": 0.0}
+    for architecture in from_scratch:
         group = matrix_long.loc[matrix_long.architecture.eq(architecture)]
         diagonal = group.loc[group.source_dataset.eq(group.target_dataset), "five_label_macro_auroc_all_records"].mean()
         cross = group.loc[~group.source_dataset.eq(group.target_dataset), "five_label_macro_auroc_all_records"].mean()
@@ -159,7 +160,7 @@ def generalization_summary() -> None:
     ax.set_xlim(-0.18, 1.22)
     ax.set_ylim(0.86, 0.985)
     ax.set_ylabel("Mean macro-AUROC")
-    ax.set_title("A  High in-distribution AUROC does not guarantee transfer", loc="left", fontweight="bold")
+    ax.set_title("A  Models trained from scratch", loc="left", fontweight="bold")
     ax.legend(frameon=False, fontsize=8, loc="lower left")
 
     ax = axes[1]
@@ -231,8 +232,24 @@ def sensitivity_summary() -> None:
     save(fig, "fig4_revision_sensitivity")
 
 
-if __name__ == "__main__":
+def main() -> None:
+    global OUT, WRITE_PNG, matrix_long
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, default=OUT)
+    parser.add_argument("--png", action="store_true", help="Also save PNG previews of result figures")
+    args = parser.parse_args()
+    OUT, WRITE_PNG = args.output_dir, args.png
+    OUT.mkdir(parents=True, exist_ok=True)
+    matrix_long = pd.read_csv(
+        ROOT / "analysis_outputs/reviewer_posthoc_binary/posthoc_binary_matrix_long.csv"
+    )
+    matrix_long = matrix_long.loc[matrix_long["aggregation"].eq("max_abnormal")].copy()
+    create_methods_figure(OUT / "methodsfig.pdf")
     heatmaps()
     generalization_summary()
     sensitivity_summary()
     print(f"Wrote submission figures to {OUT}")
+
+
+if __name__ == "__main__":
+    main()

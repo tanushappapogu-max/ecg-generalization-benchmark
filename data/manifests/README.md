@@ -1,5 +1,10 @@
 # Week 1 manifests
 
+This page records the original cohort-preparation artifacts. Most intermediate
+files named below are local/Drive artifacts and are not included in a clone.
+For new users, start with the [data setup guide](../../docs/data.md) and the
+frozen training manifests in [`data/week2`](../week2/).
+
 ## MIMIC-IV-ECG 50k subset
 
 `mimic_50k_v3.csv` is the final reproducible, patient-aware sample selected
@@ -44,4 +49,6 @@ output reduced to the five benchmark columns. The frozen mapping version is
 ## ECG-FM checkpoint
 
 `ecg_fm_checkpoint_qc.json` records the verified checkpoint load and forward
-smoke test used by `tanush_week1_pipeline.ipynb` in the LSTS Drive folder.
+smoke test used by the archived
+[Georgia preprocessing and checkpoint notebook](../../notebooks/archive/georgia_preprocessing_and_checkpoint.ipynb)
+in the original Drive folder.

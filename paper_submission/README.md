@@ -1,40 +1,106 @@
-# Overleaf submission package
+# Manuscript and submission files
 
-Upload the contents of this directory to a new Overleaf project and set
-`main.tex` as the main document. Compile with pdfLaTeX.
+The current manuscript is [ai4biosig2026/main.tex](ai4biosig2026/main.tex), an
+anonymous IEEE conference paper titled *A Directional, Attribution-Based
+Benchmark for Cross-Dataset Generalization in 12-Lead ECG Classification*.
+Start there. The drafts in [archive](archive/README.md) record earlier writing
+and results; they are not alternate submission entry points.
 
-The source uses the NeurIPS 2026 double-blind workshop option and identifies
-the workshop as World Models for High-Stakes Health (WMHS). Author names are
-intentionally omitted.
+## Compile the paper
 
-## Intentional visual set
+The `ai4biosig2026` directory is self-contained. Upload its contents to a blank
+Overleaf project, select `main.tex`, and use pdfLaTeX. It needs the standard
+`IEEEtran` class and the packages listed in the preamble; these are provided by
+normal TeX Live installations and Overleaf. References are embedded in the
+source, so there is no separate bibliography file or BibTeX step.
 
-1. `fig1_methods_pipeline.png` explains the complete study design once, so the
-   Methods section does not need multiple small diagrams.
-2. `fig2_four_model_heatmaps.pdf` is the core evidence: all four architectures
-   and all 100 directional source-to-target evaluations share one color scale.
-3. `fig3_generalization_summary.pdf` makes the two primary findings easy to
-   read: in-distribution rank does not determine external rank, and MIMIC-IV-ECG
-   is the hardest external target.
-4. `fig4_revision_sensitivity.pdf` directly answers the reviewer revisions:
-   the four-model normal-vs-abnormal result and the endpoint-mapping analysis.
+Locally, with TeX Live and `latexmk` installed:
 
-All figures use the navy, slate, mauve, purple, and dusty-rose palette extracted
-from the existing methods pipeline. Distinct markers preserve readability when
-printed without color.
+```bash
+cd paper_submission/ai4biosig2026
+latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+```
 
-## Required checks before submission
+Tectonic is another supported route, run from the repository root:
 
-- Resolve every `% TODO` comment in `main.tex`.
-- Add complete references for Berger et al. (2026) and Zhou et al. (2026).
-- Recompute the composite score from the audited ResNet1D matrix before adding
-  any numerical composite ranking back to the paper.
-- Confirm the paper remains within the selected WMHS page limit after Overleaf
-  compiles it.
-- Confirm that the PDF contains no author names, affiliations, acknowledgments,
-  identifying repository links, or identifying PDF metadata.
-- Keep the responsible-use statement; WMHS lists it as required.
+```bash
+mkdir -p output/submission
+tectonic --outdir output/submission paper_submission/ai4biosig2026/main.tex
+```
 
-`checklist.tex` is included from the supplied NeurIPS template but is not
-currently imported by `main.tex`, because the WMHS call does not explicitly
-request the main-conference checklist.
+Do not upload the whole repository to Overleaf. The analysis tables, notebooks,
+historical drafts, and figure scripts are useful for reproduction but are not
+part of the manuscript build.
+
+## Create the upload ZIP
+
+These commands need only Python's standard library. The first checks that every
+referenced figure exists inside the current project; it does not compile LaTeX.
+The second packages the manuscript, its README, and the four figures it uses.
+
+```bash
+python3 paper_submission/package_submission.py --check
+python3 paper_submission/package_submission.py
+```
+
+The ZIP is written to `output/submission/ai4biosig2026-overleaf.zip`. Generated
+packages and LaTeX build files should stay out of Git. The source files are the
+record of what was submitted, so commit those when making a revision.
+
+## Rebuild the figures
+
+Install the repository's analysis dependencies first. From the repository root:
+
+```bash
+python3 paper_submission/generate_submission_figures.py
+```
+
+This writes the four PDFs directly into `ai4biosig2026/figures`. To try a styling
+change without replacing the current figures, use `--output-dir
+output/submission/figure-preview`; add `--png` for PNG previews of the result
+plots. The methods diagram can also be rebuilt on its own:
+
+```bash
+python3 paper_submission/generate_methods_figure.py
+```
+
+| Figure | Source |
+| --- | --- |
+| `methodsfig.pdf` | A vector drawing of the documented workflow; see `generate_methods_figure.py`, `src/data/signal_contract.py`, and `src/models/ecg_fm.py` |
+| `fig2_four_model_heatmaps.pdf` | `analysis_outputs/reviewer_posthoc_binary/posthoc_binary_matrix_long.csv`, using `max_abnormal` rows and five-label macro-AUROC |
+| `fig3_generalization_summary.pdf` | The same 100-cell table; panel A compares the three models trained from scratch, and panel B pools external targets across all four families |
+| `fig4_revision_sensitivity.pdf` | `analysis_outputs/reviewer_posthoc_binary/posthoc_binary_summary.csv` and `analysis_outputs/reviewer_posthoc_mapping/posthoc_mapping_model_summary.csv` |
+
+These scripts redraw saved results. They do not train models, rerun predictions,
+or complete additional experiments.
+
+## What was checked
+
+The current source compiled successfully with both the desktop LaTeX compiler
+and Tectonic on October 24, 2026. The PDF pages were rendered for a visual check;
+figure files resolve locally and there are no undefined references or missing
+assets in that build. Recompile after editing the manuscript or figures.
+The final Tectonic build is eight pages. Figures 3 and 4 span both columns so
+their two-panel plots remain legible; their data and captions are unchanged.
+
+The earlier source referenced an external `Figures/figures/methodsfig.pdf` that
+was absent from the repository. The current project includes a new vector
+diagram generated from the documented pipeline. Its caption and model paragraph
+also now describe ECG-FM's implemented freeze policy accurately: the convolutional
+feature extractor is frozen, while the context encoder and classification head
+are fine-tuned. Numerical results were not changed during repository cleanup.
+
+## Before uploading to the submission system
+
+Confirm the venue's current page limit, template, and anonymity requirements
+against its submission instructions. A successful local build does not confirm
+those requirements, and this repository does not submit anything for you.
+
+Review [the PI revision audit](../analysis_outputs/pi_revision/REVISION_STATUS.md)
+alongside the manuscript. A complete cross-dataset waveform duplicate audit and
+a second foundation model with disjoint pretraining data remain unfinished.
+Endpoint rescoring and prevalence weighting are sensitivity analyses, not causal
+decompositions or target recalibration. The PTB-XL dataset paragraph now reports
+the 21,799 records in the frozen benchmark manifest rather than the 21,837
+source-release count in the previous draft. Cohort sizes are documented in the
+root README and can be checked directly against `data/week2/`.

@@ -68,8 +68,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path(__file__).resolve().parent,
-        help="Download directory (default: directory containing this script).",
+        default=Path(__file__).resolve().parents[1] / "data" / "raw" / "code15",
+        help="Download directory (default: repository data/raw/code15).",
     )
     return parser.parse_args()
 

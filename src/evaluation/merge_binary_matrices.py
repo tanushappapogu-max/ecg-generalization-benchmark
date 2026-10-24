@@ -19,9 +19,8 @@ from typing import Sequence
 import numpy as np
 import pandas as pd
 
-from src.evaluation.binary_matrix import compare_gaps, generalization_gap
-from src.evaluation.ecg_fm_matrix import DEFAULT_DATASETS, parse_named_paths
-from src.training.binary_ablation_pipeline import ARCHITECTURES
+from src.evaluation.common import compare_gaps, generalization_gap
+from src.evaluation.common import ARCHITECTURES, DEFAULT_DATASETS, parse_named_paths
 
 
 def _read_complete_matrix(path: Path, architecture: str, datasets: Sequence[str]) -> pd.DataFrame:

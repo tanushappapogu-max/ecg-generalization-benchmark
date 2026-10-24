@@ -1,0 +1,20 @@
+{
+  "status": "COMPLETE_PREVALENCE_CALIBRATION_AUDIT",
+  "prediction_cells": 100,
+  "label_cells": 500,
+  "external_label_cells": 400,
+  "max_absolute_reproduced_auroc_error": 1.1102230246251565e-16,
+  "methods": {
+    "average_precision_observed": "Unweighted average precision on target test records.",
+    "average_precision_source_prevalence": "Target-test positive and negative cases are weighted to the source TRAIN class prevalence; scores and target-conditional score distributions are fixed.",
+    "calibration_in_the_large_error": "Mean predicted probability minus observed target-test prevalence.",
+    "brier_score": "Mean squared error of probability versus binary target; not a pure calibration metric.",
+    "gap_change_after_prevalence_standardization": "Standardized source-diagonal-minus-external AP gap minus observed AP gap; positive means the standardized gap is larger."
+  },
+  "limitations": [
+    "This is a reweighting analysis, not a causal estimate of population shift.",
+    "Calibration was evaluated without target-data recalibration.",
+    "Only the five harmonized labels are evaluated; omitted native diagnoses are not recovered.",
+    "Rare-class results should be interpreted with the reported positive counts."
+  ]
+}

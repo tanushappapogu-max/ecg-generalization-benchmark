@@ -8,9 +8,9 @@ The revision analyses reuse saved predictions and do not retrain or rerun the or
 
 ## Original writing requests
 
-- **Introduction references and benchmark-decomposition paragraph:** complete in `paper_submission/FINAL_COPY_PASTE.tex`.
-- **Detailed Figure 1 caption and Results cross-references/conclusions:** complete in `paper_submission/FINAL_COPY_PASTE.tex`.
-- **Discussion supported by specific examples:** complete in `paper_submission/FINAL_COPY_PASTE.tex`.
+- **Introduction references and benchmark-decomposition paragraph:** complete in `paper_submission/archive/ai4biosig2026/prior_revision.tex`.
+- **Detailed Figure 1 caption and Results cross-references/conclusions:** complete in `paper_submission/archive/ai4biosig2026/prior_revision.tex`.
+- **Discussion supported by specific examples:** complete in `paper_submission/archive/ai4biosig2026/prior_revision.tex`.
 
 ## PI experiment requests
 

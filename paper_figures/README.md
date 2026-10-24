@@ -1,6 +1,12 @@
 # ECG benchmark paper figures
 
-This folder generates a publication-ready figure set from the completed five-class result matrices currently available in Google Drive. The visual style uses the exact palette from `deliverables/ECG_Cross_Dataset_Generalization_Workflow_NeurIPS.pptx`:
+This folder preserves an earlier figure snapshot built from the committed
+exports in `source_data/`. It contains three completed five-class matrices and
+one binary ablation. For the current four-model manuscript, use
+[paper_submission/README.md](../paper_submission/README.md) and the later
+[analysis tables](../analysis_outputs/README.md).
+
+The visual style uses the palette from `deliverables/ECG_Cross_Dataset_Generalization_Workflow_NeurIPS.pptx`:
 
 - navy `#053351`
 - slate `#4D6076`
@@ -26,7 +32,7 @@ All figures are written to `paper_figures/output/` as editable SVG, vector PDF, 
 - Dataset cells are not independent model-training replicates. Therefore, cell-level SEM must not be described as uncertainty across random seeds or retraining runs.
 - The shift attribution is a proposal-weighted descriptive allocation. It is not a causal decomposition.
 
-## Current completeness boundary
+## Completeness of this snapshot
 
 The generator validates each architecture before plotting it. The current exports contain complete 25-cell matrices for InceptionTime, Transformer, and ECG-FM. ResNet1D is recorded as incomplete and is not fabricated or silently included. The two-class ablation currently contains only InceptionTime; the proposal requires at least two architectures before that result should be presented as final.
 

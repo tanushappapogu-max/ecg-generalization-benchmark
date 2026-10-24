@@ -29,7 +29,7 @@ try:
         canonicalize_pair_columns,
         compute_composite_score,
     )
-    from src.evaluation.ecg_fm_matrix import parse_named_paths
+    from src.evaluation.common import parse_named_paths
 except ModuleNotFoundError:
     import sys
 
@@ -40,7 +40,7 @@ except ModuleNotFoundError:
         canonicalize_pair_columns,
         compute_composite_score,
     )
-    from src.evaluation.ecg_fm_matrix import parse_named_paths
+    from src.evaluation.common import parse_named_paths
 
 
 DEFAULT_LAMBDA_GRID = (0.5, 1.0, 2.0, 3.0)
@@ -358,10 +358,10 @@ def paired_shift_vector_tests(groups: pd.DataFrame) -> pd.DataFrame:
     rows: list[dict[str, float | int | str]] = []
     for left, right in itertools.combinations(vectors, 2):
         left_rows = groups.loc[
-            (groups[list(SHIFT_COLUMNS)] == left).all(axis=1), ["architecture", "mean_gap"]
+            (groups[list(SHIFT_COLUMNS)] == list(left)).all(axis=1), ["architecture", "mean_gap"]
         ].rename(columns={"mean_gap": "left_mean_gap"})
         right_rows = groups.loc[
-            (groups[list(SHIFT_COLUMNS)] == right).all(axis=1), ["architecture", "mean_gap"]
+            (groups[list(SHIFT_COLUMNS)] == list(right)).all(axis=1), ["architecture", "mean_gap"]
         ].rename(columns={"mean_gap": "right_mean_gap"})
         paired = left_rows.merge(right_rows, on="architecture", how="inner")
         differences = paired["left_mean_gap"].to_numpy() - paired["right_mean_gap"].to_numpy()
