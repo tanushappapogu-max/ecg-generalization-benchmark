@@ -31,12 +31,15 @@ reproduce the four-model cross-dataset means. The root README's composite-score
 example uses a complete saved InceptionTime matrix and the committed shift
 table. Neither requires waveforms or a GPU.
 
-Rebuild the current manuscript figures with the commands in
-[paper_submission/README.md](../paper_submission/README.md). The generators use
-committed analysis tables and write to the current manuscript's figure folder.
-Review any changed figures before committing them. The older
-[paper_figures](../paper_figures/README.md) generator reproduces a different,
-earlier result snapshot.
+The [paper package](../paper/README.md) holds the proceedings PDF and exact
+figure extractions. To reproduce the saved numerical plots separately:
+
+```bash
+python scripts/summarize_results.py
+python scripts/reproduce_figures.py --png
+```
+
+Outputs go to `output/bibm2026/`; the original paper figures remain unchanged.
 
 ## 2. Prepare manifests and waveforms
 
@@ -85,8 +88,8 @@ python -m src.training.baseline_pipeline \
 Repeat for each source dataset, changing the manifest, waveform root, and
 dataset directory under the same architecture. `inception_time` and
 `transformer` use the same entry point. Consult `--help` and the relevant
-architecture notebook for the settings used by that workflow; defaults shared
-by a CLI are not a substitute for a saved run configuration.
+run configuration for the settings used by that workflow; shared CLI defaults
+are not a substitute for a saved run configuration.
 
 Each source run writes `run_config.json`, `parameter_policy.json`, training
 history, best/latest checkpoints, and held-out metrics/predictions. Checkpoint
@@ -98,10 +101,8 @@ directory for a full experiment.
 
 ECG-FM additionally requires the official
 [fairseq-signals implementation](https://github.com/Jwoo5/fairseq-signals) and
-the pretrained checkpoint used by the experiment. The Colab setup is in
-[run_ecg_fm.ipynb](../notebooks/run_ecg_fm.ipynb). Follow that setup or prepare
-an equivalent environment, record the external code revision/checkpoint, then
-run:
+the pretrained checkpoint used by the experiment. Prepare that external implementation and checkpoint, record their versions,
+then run:
 
 ```bash
 python -m src.training.ecg_fm_pipeline \
@@ -176,12 +177,9 @@ directories directly above the pair directories, without the matrix runner's
 extra `predictions/` level; arrange a separate input tree or links to the
 existing predictions accordingly.
 
-Binary classifier training uses `src.training.binary_ablation_pipeline` and
-`src.evaluation.binary_matrix`. Endpoint rescoring uses
+The paper's endpoint rescoring uses
 `src.evaluation.posthoc_binary_from_predictions` or
-`src.evaluation.posthoc_mapping_sensitivity`. These answer different questions:
-keep retrained binary experiments separate from transformations of saved
-five-label outputs.
+`src.evaluation.posthoc_mapping_sensitivity`. These transform saved five-label outputs without retraining.
 
 ## Common problems
 

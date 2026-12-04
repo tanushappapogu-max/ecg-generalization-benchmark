@@ -78,15 +78,15 @@ than calibration alone; the mean-probability-minus-prevalence statistic measures
 calibration in the large. Rare-label results should be read alongside the
 positive counts.
 
-## Keep result snapshots separate
+## Paper provenance
 
-The older `paper_figures/source_data/` exports predate the complete ResNet1D
-result and are retained for the historical figures. They are not a substitute
-for the complete reference above. The [submission figure
-generator](../paper_submission/generate_submission_figures.py) reads the later
-analysis tables; consult [paper_submission/README.md](../paper_submission/README.md)
-for its outputs.
+The [paper package](../paper/README.md) contains the final proceedings PDF and
+original Figure 1–4 artwork. Run `python scripts/summarize_results.py` for the
+complete four-model summary and per-model matrices. The
+[plot reproduction script](../scripts/reproduce_figures.py) reads the committed
+binary and endpoint tables, writing separate reproductions to `output/`.
 
-The [revision status](pi_revision/REVISION_STATUS.md) lists outstanding overlap
-and foundation-model work. Having code for an experiment does not mean its
-results are present in this snapshot.
+The old three-model figure snapshot and exploratory retrained-binary results
+are outside this paper's reference package. The
+[scope record](pi_revision/REVISION_STATUS.md) distinguishes completed supporting
+analyses from the publication's remaining limitations.

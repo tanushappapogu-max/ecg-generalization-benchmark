@@ -56,6 +56,8 @@ def _args(manifest: Path, output: Path, epochs: int):
             "5",
             "--batch-size",
             "2",
+            "--num-workers",
+            "0",
             "--max-records-per-split",
             "2",
             "--inception-channels",

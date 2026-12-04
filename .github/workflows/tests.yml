@@ -19,6 +19,8 @@ jobs:
           cache-dependency-path: pyproject.toml
       - name: Install analysis dependencies
         run: python -m pip install -e '.[analysis,test]'
+      - name: Verify the complete BIBM reference
+        run: python scripts/summarize_results.py
       - name: Check analysis without PyTorch
         run: >-
           python -m pytest -q

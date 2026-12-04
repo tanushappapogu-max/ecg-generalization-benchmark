@@ -17,11 +17,8 @@ import sys
 for module in (
     "common",
     "week3_analysis",
-    "label_mapping_sensitivity",
-    "merge_binary_matrices",
     "posthoc_binary_from_predictions",
     "posthoc_mapping_sensitivity",
-    "waveform_overlap_audit",
     "prevalence_calibration_audit",
 ):
     importlib.import_module("src.evaluation." + module)
