@@ -65,14 +65,15 @@ for ECG-FM, its pretrained checkpoint and model dependencies.
 ## Benchmark pipeline
 
 <p align="center">
-  <a href="paper_submission/ai4biosig2026/figures/methodsfig.pdf">
-    <img src="docs/assets/methods-pipeline.png" width="100%" alt="Benchmark pipeline: five ECG datasets; harmonize signals and labels; train four model families; evaluate all source-target directions; describe dataset shifts and test endpoint definitions; report performance.">
+  <a href="paper/figures/fig1_methods_pipeline.pdf">
+    <img src="docs/assets/bibm2026-methods-pipeline.png" width="100%" alt="Benchmark pipeline: five ECG datasets; harmonize signals and labels; train four model families; evaluate all source-target directions; describe dataset shifts and test endpoint definitions; report performance.">
   </a>
 </p>
 
 Five datasets, four model families, and **100 source-to-target evaluations**.
 Each model's 5 × 5 matrix includes five within-dataset tests and 20 external
-transfers. Click the figure for the [vector PDF](paper_submission/ai4biosig2026/figures/methodsfig.pdf).
+transfers. This is Figure 1 from page 4 of the proceedings paper. Click the
+figure for the [original vector figure](paper/figures/fig1_methods_pipeline.pdf).
 
 ## Paper and presentation
 
