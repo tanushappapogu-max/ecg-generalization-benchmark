@@ -4,7 +4,7 @@
 
 <p><strong>Label Harmonization and Descriptive Shift Indicators</strong></p>
 
-<p><strong>AI4BioSig Workshop · IEEE BIBM 2026</strong></p>
+<p><strong>IEEE BIBM 2026</strong></p>
 
 <p>
   <a href="https://www3.cs.stonybrook.edu/~bibm2026/documents/Workshops/ws49/papers/S51224.pdf"><img src="https://img.shields.io/badge/Paper-Proceedings_PDF-B31B1B" alt="Read the proceedings paper"></a>
@@ -18,10 +18,30 @@
   Sydney Ma<sup>†</sup>, Leslie Chung<sup>†</sup>, Kiran Nijjer
 </p>
 
+<p>
+  <a href="https://www3.cs.stonybrook.edu/~bibm2026/documents/Workshops/ws49/papers/S51224.pdf">
+    <img src="https://identity.stanford.edu/wp-content/uploads/sites/3/2020/06/wordmark-full-nospace-red.png" width="260" alt="Stanford University">
+  </a>
+</p>
+
 <p><strong>Stanford University</strong><br>
 <sub>Author affiliation as listed in the published paper.</sub></p>
 
 <p><sup>*</sup> Co-first authors. <sup>†</sup> Co-second authors.</p>
+
+<p>
+  <a href="#what-the-benchmark-holds-fixed"><img src="https://img.shields.io/badge/Datasets-5-053351?style=flat-square" alt="5 ECG datasets"></a>
+  <a href="#results-and-how-to-read-them"><img src="https://img.shields.io/badge/Model_Families-4-664E82?style=flat-square" alt="4 model families"></a>
+  <a href="#benchmark-pipeline"><img src="https://img.shields.io/badge/Train%E2%80%93Test_Evaluations-100-053351?style=flat-square" alt="100 train-test evaluations"></a>
+</p>
+
+<p>
+  <a href="#paper-and-presentation">Paper &amp; video</a> ·
+  <a href="#benchmark-pipeline">Pipeline</a> ·
+  <a href="#quick-start-no-ecg-downloads">Quick start</a> ·
+  <a href="#results-and-how-to-read-them">Results</a> ·
+  <a href="#citation">Citation</a>
+</p>
 
 </div>
 
@@ -41,6 +61,18 @@ dataset.
 You can inspect the saved results and run the table-based analyses without
 downloading ECG waveforms. Repeating training requires the original data and,
 for ECG-FM, its pretrained checkpoint and model dependencies.
+
+## Benchmark pipeline
+
+<p align="center">
+  <a href="paper_submission/ai4biosig2026/figures/methodsfig.pdf">
+    <img src="docs/assets/methods-pipeline.png" width="100%" alt="Benchmark pipeline: five ECG datasets; harmonize signals and labels; train four model families; evaluate all source-target directions; describe dataset shifts and test endpoint definitions; report performance.">
+  </a>
+</p>
+
+Five datasets, four model families, and **100 source-to-target evaluations**.
+Each model's 5 × 5 matrix includes five within-dataset tests and 20 external
+transfers. Click the figure for the [vector PDF](paper_submission/ai4biosig2026/figures/methodsfig.pdf).
 
 ## Paper and presentation
 
