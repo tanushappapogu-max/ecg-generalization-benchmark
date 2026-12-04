@@ -1,4 +1,31 @@
-# ECG Generalization Benchmark
+<div align="center">
+
+<h1>A Directional Benchmark for Cross-Dataset Generalization in 12-Lead ECG Classification</h1>
+
+<p><strong>Label Harmonization and Descriptive Shift Indicators</strong></p>
+
+<p><strong>AI4BioSig Workshop · IEEE BIBM 2026</strong></p>
+
+<p>
+  <a href="https://www3.cs.stonybrook.edu/~bibm2026/documents/Workshops/ws49/papers/S51224.pdf"><img src="https://img.shields.io/badge/Paper-Proceedings_PDF-B31B1B" alt="Read the proceedings paper"></a>
+  <a href="https://video.computer.org/BIBM26/3jK19aBOhQrWPWJHW6WT1y-S51224-vishwanath.mp4"><img src="https://img.shields.io/badge/Presentation-Watch_Video-2563EB" alt="Watch the presentation video"></a>
+  <a href="https://www3.cs.stonybrook.edu/~bibm2026/BIBM2026_Workshop_Program_Full.html#ws51"><img src="https://img.shields.io/badge/IEEE_BIBM-Conference_Program-00629B" alt="View the official conference program"></a>
+  <a href="#citation"><img src="https://img.shields.io/badge/Cite-BibTeX-555555" alt="Cite this work"></a>
+</p>
+
+<p>
+  Siddharth Vishwanath<sup>*</sup>, Tanush Appapogu<sup>*</sup>,
+  Sydney Ma<sup>†</sup>, Leslie Chung<sup>†</sup>, Kiran Nijjer
+</p>
+
+<p><strong>Stanford University</strong><br>
+<sub>Author affiliation as listed in the published paper.</sub></p>
+
+<p><sup>*</sup> Co-first authors. <sup>†</sup> Co-second authors.</p>
+
+</div>
+
+## Introduction
 
 How well does an ECG classifier work when the hospital, patient population, and
 labeling system change? This repository studies that question by training on one
@@ -15,12 +42,29 @@ You can inspect the saved results and run the table-based analyses without
 downloading ECG waveforms. Repeating training requires the original data and,
 for ECG-FM, its pretrained checkpoint and model dependencies.
 
+## Paper and presentation
+
+The paper is available in the **2026 IEEE International Conference on
+Bioinformatics and Biomedicine (BIBM)** proceedings and was presented at the
+**AI4BioSig workshop** (paper **S51224**).
+
+| Resource | Link |
+| --- | --- |
+| Published paper | [Read the proceedings PDF](https://www3.cs.stonybrook.edu/~bibm2026/documents/Workshops/ws49/papers/S51224.pdf) |
+| Recorded presentation | [Watch the presentation](https://video.computer.org/BIBM26/3jK19aBOhQrWPWJHW6WT1y-S51224-vishwanath.mp4) |
+| Official conference listing | [AI4BioSig program — paper S51224](https://www3.cs.stonybrook.edu/~bibm2026/BIBM2026_Workshop_Program_Full.html#ws51) |
+| Manuscript source and figure builds | [Submission package](paper_submission/README.md) |
+
+The proceedings PDF above is the published version. The manuscript sources in
+this repository retain a different working title and an anonymous author block.
+
 ## Where to start
 
 | If you want to… | Start here |
 | --- | --- |
 | Try an analysis on your laptop | [Quick start](#quick-start-no-ecg-downloads) |
-| Read or build the paper | [Submission package](paper_submission/README.md) |
+| Read the paper or watch the talk | [Paper and presentation](#paper-and-presentation) |
+| Build the manuscript and figures | [Submission package](paper_submission/README.md) |
 | Find the current results and their provenance | [Analysis guide](analysis_outputs/README.md) |
 | Set up the datasets | [Data guide](docs/data.md) |
 | Train and evaluate from the command line | [Reproduction guide](docs/reproducibility.md) |
@@ -196,10 +240,11 @@ files are not bundled with the repository. Paths in a manifest are relative to
 the waveform root you pass to a command. The [data guide](docs/data.md) shows
 the expected directory structure and original data sources.
 
-## Paper and figures
+## Manuscript source and figures
 
 Use [paper_submission/ai4biosig2026](paper_submission/ai4biosig2026) for the
-current manuscript. Its README explains compilation and the included assets.
+maintained manuscript source. Its README explains compilation and the included
+assets. For the published paper, use the [proceedings PDF](https://www3.cs.stonybrook.edu/~bibm2026/documents/Workshops/ws49/papers/S51224.pdf).
 Earlier drafts are retained under `paper_submission/archive/` because they
 contain distinct writing and should not be mistaken for the current paper.
 
@@ -222,11 +267,29 @@ Those are open research items, not completed experiments. The
 [revision status](analysis_outputs/pi_revision/REVISION_STATUS.md) records the
 distinction. This is research code, not a validated clinical system.
 
-## Reuse, citation, and questions
+## Citation
 
-When referring to this work, link to this repository and record the commit used
-along with the manuscript version. Cite the original datasets and pretrained
-models separately; their attribution and access terms still apply.
+If you use this benchmark in your research, please cite the published paper:
+
+```bibtex
+@inproceedings{vishwanath2026directional,
+  title     = {A Directional Benchmark for Cross-Dataset Generalization in
+               12-Lead {ECG} Classification: Label Harmonization and
+               Descriptive Shift Indicators},
+  author    = {Vishwanath, Siddharth and Appapogu, Tanush and Ma, Sydney
+               and Chung, Leslie and Nijjer, Kiran},
+  booktitle = {2026 IEEE International Conference on Bioinformatics and
+               Biomedicine (BIBM)},
+  year      = {2026},
+  url       = {https://www3.cs.stonybrook.edu/~bibm2026/documents/Workshops/ws49/papers/S51224.pdf}
+}
+```
+
+For reproducibility, also record the repository commit and manuscript version
+used. Cite the original datasets and pretrained models separately; their
+attribution and access terms still apply.
+
+## License and questions
 
 The project's original code and its documentation are available under the
 [MIT License](LICENSE). Dataset files and metadata, pretrained model weights,
