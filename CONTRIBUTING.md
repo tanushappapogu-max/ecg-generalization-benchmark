@@ -45,10 +45,12 @@ The ignore rules cover the standard local output folders; check
 `git diff --cached --stat` before committing so an accidental large file is easy
 to spot.
 
-## Updating the paper
+## Paper and results
 
-Start from [paper_submission/README.md](paper_submission/README.md), regenerate
-affected figures from their documented inputs, and inspect the compiled PDF.
-Keep figures and tables tied to one result snapshot. Describe uncertainty as
-it was computed: variation across source-to-target cells is different from
-variation across independent training runs.
+Use [paper/README.md](paper/README.md) to identify the proceedings PDF and exact
+published figures. Preserve those original assets. Run
+`python scripts/reproduce_figures.py --png` to create separate plot reproductions
+in `output/bibm2026/`. Describe any deliberate change to the result snapshot.
+
+Keep additions tied to the published four-model benchmark. New experiments need
+separate result provenance; do not present unfinished runs as paper results.

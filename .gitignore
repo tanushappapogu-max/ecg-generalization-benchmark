@@ -44,24 +44,5 @@ code15/*.zip
 code15/*.h5
 code15/*.hdf5
 
-# LaTeX compilation products; source figures remain versioned.
-*.aux
-*.bbl
-*.bcf
-*.blg
-*.fdb_latexmk
-*.fls
-*.log
-*.out
-*.run.xml
-*.synctex.gz
-*.toc
-paper_submission/**/main.pdf
-
-# Rebuildable caches and packaged submission copies.
-paper_submission/__pycache__/
-paper_submission/*.zip
-paper_submission/WMHS_OVERLEAF_READY*/
-paper_submission/ECG_WMHS_OVERLEAF/
-paper_submission/main_verbatim.tex
-deliverables/*/
+# Reproduction outputs and cleanup recovery snapshots stay local.
+output/

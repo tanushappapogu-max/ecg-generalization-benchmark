@@ -48,7 +48,7 @@ output reduced to the five benchmark columns. The frozen mapping version is
 
 ## ECG-FM checkpoint
 
-`ecg_fm_checkpoint_qc.json` records the verified checkpoint load and forward
-smoke test used by the archived
-[Georgia preprocessing and checkpoint notebook](../../notebooks/archive/georgia_preprocessing_and_checkpoint.ipynb)
-in the original Drive folder.
+`ecg_fm_checkpoint_qc.json` is an external artifact from the original model-load
+smoke check. It is not included in this checkout. Use
+[the reproduction guide](../../docs/reproducibility.md) for the maintained
+ECG-FM setup and data-only checks.
