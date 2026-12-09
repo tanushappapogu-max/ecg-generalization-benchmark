@@ -28,8 +28,23 @@ except ModuleNotFoundError:  # support ``python src/data/sanity_check.py``
     )
 
 
+REPORT_COLUMNS = (
+    "processed_path",
+    "shape",
+    "dtype",
+    "shape_ok",
+    "dtype_ok",
+    "finite_ok",
+    "not_all_zero",
+    "no_flat_leads",
+    "amplitude_ok",
+    "passed",
+    "error",
+)
+
+
 def check_signal_directory(signal_dir: Path) -> pd.DataFrame:
-    """Check every NumPy signal recursively and return one row per file."""
+    """Check NumPy signals recursively, retaining report columns if none exist."""
 
     rows: list[dict[str, object]] = []
     for path in sorted(signal_dir.rglob("*.npy")):
@@ -58,7 +73,7 @@ def check_signal_directory(signal_dir: Path) -> pd.DataFrame:
                 "error": error,
             }
         )
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows, columns=REPORT_COLUMNS)
 
 
 def plot_random_five(

@@ -1,11 +1,13 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 
 from src.data.preprocess_georgia import preprocess_georgia
-from src.data.sanity_check import check_signal_directory
+from src.data.sanity_check import check_signal_directory, main
 from src.data.signal_contract import (
     CANONICAL_LEADS,
     signal_quality_flags,
@@ -79,6 +81,45 @@ def test_directory_sanity_check_reports_pass_and_failure(tmp_path: Path) -> None
 
     assert bool(report.loc["good.npy", "passed"])
     assert not bool(report.loc["bad.npy", "passed"])
+
+
+def test_empty_directory_sanity_check_writes_readable_report(
+    tmp_path: Path, capsys
+) -> None:
+    signal_dir = tmp_path / "signals"
+    signal_dir.mkdir()
+    report_path = tmp_path / "reports" / "quality.csv"
+    plot_path = tmp_path / "quality.png"
+
+    exit_code = main(
+        [
+            "--signal-dir", str(signal_dir),
+            "--report", str(report_path),
+            "--plot", str(plot_path),
+        ]
+    )
+
+    assert exit_code == 1
+    summary = json.loads(capsys.readouterr().out)
+    assert summary["status"] == "FAIL"
+    assert summary["total"] == summary["passed"] == summary["failed"] == 0
+    assert summary["flat_lead_warnings"] == 0
+    report = pd.read_csv(report_path)
+    assert report.empty
+    assert report.columns.tolist() == [
+        "processed_path",
+        "shape",
+        "dtype",
+        "shape_ok",
+        "dtype_ok",
+        "finite_ok",
+        "not_all_zero",
+        "no_flat_leads",
+        "amplitude_ok",
+        "passed",
+        "error",
+    ]
+    assert not plot_path.exists()
 
 
 def test_georgia_preprocessor_writes_contract_and_labels(
