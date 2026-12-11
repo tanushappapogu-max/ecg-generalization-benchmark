@@ -4,7 +4,12 @@
 
 <p><strong>Label Harmonization and Descriptive Shift Indicators</strong></p>
 
-<p><strong>IEEE BIBM 2026</strong></p>
+<p align="center">
+  <a href="https://ieeebibm.org/BIBM2026/">
+    <img src="https://www3.cs.stonybrook.edu/~bibm2026/image/IEEEBIBM-logo2026.jpg" 
+         alt="IEEE BIBM 2026" width="400">
+  </a>
+</p>
 
 <p>
   <a href="https://www3.cs.stonybrook.edu/~bibm2026/documents/Workshops/ws49/papers/S51224.pdf"><img src="https://img.shields.io/badge/Paper-Proceedings_PDF-B31B1B" alt="Read the proceedings paper"></a>
@@ -15,7 +20,7 @@
 </p>
 
 <p>
-  Siddharth Vishwanath<sup>*</sup>, Tanush Appapogu<sup>*</sup>,
+  Tanush Appapogu<sup>*</sup>, Siddharth Vishwanath<sup>*</sup>,
   Sydney Ma<sup>†</sup>, Leslie Chung<sup>†</sup>, Kiran Nijjer
 </p>
 
@@ -24,9 +29,6 @@
     <img src="docs/assets/stanford.png" width="380" alt="Stanford University">
   </a>
 </p>
-
-
-<sub>Author affiliation as listed in the published paper.</sub></p>
 
 <p><sup>*</sup> Co-first authors. <sup>†</sup> Co-second authors.</p>
 
