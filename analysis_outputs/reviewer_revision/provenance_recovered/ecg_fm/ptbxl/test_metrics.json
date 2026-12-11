@@ -1,0 +1,14 @@
+{
+  "architecture": "ECG-FM",
+  "dataset": "ptbxl",
+  "test_record_count": 2198,
+  "test_macro_auroc": 0.9775790973330997,
+  "test_auroc_NSR": 0.9315793677820239,
+  "test_auroc_AFIB_AFL": 0.9786416674728573,
+  "test_auroc_IAVB": 0.9815353552248792,
+  "test_auroc_LBBB": 0.9982854823106688,
+  "test_auroc_RBBB": 0.9978536138750691,
+  "test_loss": 0.36345777968007237,
+  "checkpoint_path": "/content/drive/MyDrive/LSTS ECG Generalization Benchmark \u2014 START HERE/03_RESULTS_AND_MODEL_OUTPUTS/MASTER_COLAB_RUNS/full/01_FIVE_CLASS_CHECKPOINTS/ecg_fm/ptbxl/best_checkpoint.pt",
+  "status": "COMPLETE"
+}

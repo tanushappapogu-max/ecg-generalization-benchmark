@@ -1,0 +1,33 @@
+{
+  "architecture": "inception_time",
+  "dataset": "ptbxl",
+  "task": "five_label",
+  "seed": 42,
+  "device": "cuda",
+  "mixed_precision": true,
+  "epochs": 50,
+  "patience": 10,
+  "batch_size": 32,
+  "gradient_accumulation_steps": 1,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "model_config": {
+    "dropout": 0.1,
+    "inception_channels": 32,
+    "inception_depth": 6,
+    "resnet_base_channels": 32,
+    "resnet_blocks": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "transformer_patch_size": 50,
+    "transformer_embed_dim": 128,
+    "transformer_heads": 4,
+    "transformer_layers": 4,
+    "transformer_feedforward_dim": 256
+  },
+  "normalization": "per-record per-lead standardization from shared adapter",
+  "input": "two padded 5-second windows reassembled to (12, 5000)"
+}

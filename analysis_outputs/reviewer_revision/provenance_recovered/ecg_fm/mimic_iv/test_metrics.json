@@ -1,0 +1,14 @@
+{
+  "architecture": "ECG-FM",
+  "dataset": "mimic_iv",
+  "test_record_count": 5000,
+  "test_macro_auroc": 0.9836341345624217,
+  "test_auroc_NSR": 0.9859634602963967,
+  "test_auroc_AFIB_AFL": 0.9922074800408245,
+  "test_auroc_IAVB": 0.9844867579972967,
+  "test_auroc_LBBB": 0.9763778732003031,
+  "test_auroc_RBBB": 0.9791351012772873,
+  "test_loss": 0.46614675494548863,
+  "checkpoint_path": "/content/drive/MyDrive/LSTS ECG Generalization Benchmark \u2014 START HERE/03_RESULTS_AND_MODEL_OUTPUTS/MASTER_COLAB_RUNS/full/01_FIVE_CLASS_CHECKPOINTS/ecg_fm/mimic_iv/best_checkpoint.pt",
+  "status": "COMPLETE"
+}

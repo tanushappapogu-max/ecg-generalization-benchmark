@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "status": "PROPOSED_FROM_RECOVERED_RUNS_NOT_LAUNCH_READY",
+  "basis": "Identical recorded training/model settings across five recovered seed42 source run configurations. Proposed fixed-setting repeatability experiment; no newly performed hyperparameter search.",
+  "training_arguments": {
+    "architecture": "inception_time",
+    "epochs": 50,
+    "patience": 10,
+    "batch_size": 32,
+    "gradient_accumulation_steps": 1,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "mixed_precision": true,
+    "dropout": 0.1,
+    "inception_channels": 32,
+    "inception_depth": 6,
+    "resnet_base_channels": 32,
+    "resnet_blocks": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "transformer_patch_size": 50,
+    "transformer_embed_dim": 128,
+    "transformer_heads": 4,
+    "transformer_layers": 4,
+    "transformer_feedforward_dim": 256
+  },
+  "unrecorded_original_cli_settings": [
+    "max_grad_norm",
+    "num_workers",
+    "progress_every"
+  ],
+  "source_configs": [
+    {
+      "path": "analysis_outputs/reviewer_revision/provenance_recovered/inception_time/code_ii/run_config.json",
+      "sha256": "71818796fa0358e30077affc0eaa242586b6b23ebfa162b475eb61bccbfea8c6"
+    },
+    {
+      "path": "analysis_outputs/reviewer_revision/provenance_recovered/inception_time/cpsc2018/run_config.json",
+      "sha256": "410c47244b4ad19e36b19c5c903f71affd4ebdeb5563883779152ea8556dde92"
+    },
+    {
+      "path": "analysis_outputs/reviewer_revision/provenance_recovered/inception_time/georgia/run_config.json",
+      "sha256": "661b1b67a0359ccb81387c429d3e88c47e561fe3c5db4cbb18c92a97b9cd45c3"
+    },
+    {
+      "path": "analysis_outputs/reviewer_revision/provenance_recovered/inception_time/mimic_iv/run_config.json",
+      "sha256": "7a78c8f72985f20dbc310d17a08e63ff125590acecfa8327d8963613a1153659"
+    },
+    {
+      "path": "analysis_outputs/reviewer_revision/provenance_recovered/inception_time/ptbxl/run_config.json",
+      "sha256": "032bda48d2d9010a3254afa6912e3b5ee9e615dc6b81a86cbe074f81d5f4e738"
+    }
+  ],
+  "limits": [
+    "Recovered configurations do not by themselves certify canonical matrix lineage or original checkpoint identity.",
+    "Source-validation search/trial budget and unrecorded CLI settings remain unresolved."
+  ]
+}

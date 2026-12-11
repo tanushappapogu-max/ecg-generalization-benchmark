@@ -1,0 +1,7 @@
+{
+  "policy": "from_scratch_all_parameters_trainable",
+  "pretrained": false,
+  "frozen_parameter_count": 0,
+  "trained_parameter_count": 1842757,
+  "total_parameter_count": 1842757
+}

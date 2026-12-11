@@ -1,0 +1,15 @@
+{
+  "architecture": "inception_time",
+  "dataset": "georgia",
+  "task": "five_label",
+  "test_record_count": 1034,
+  "test_macro_auroc": 0.9498044876994148,
+  "test_auroc_NSR": 0.8952369865291867,
+  "test_auroc_AFIB_AFL": 0.9290259009009009,
+  "test_auroc_IAVB": 0.9588744588744589,
+  "test_auroc_LBBB": 0.9981507762439255,
+  "test_auroc_RBBB": 0.9677343159486017,
+  "test_loss": 0.4562739717199447,
+  "checkpoint_path": "/content/drive/MyDrive/LSTS ECG Generalization Benchmark \u2014 START HERE/03_RESULTS_AND_MODEL_OUTPUTS/MASTER_COLAB_RUNS/full/01_FIVE_CLASS_CHECKPOINTS/inception_time/georgia/best_checkpoint.pt",
+  "status": "COMPLETE"
+}

@@ -1,0 +1,26 @@
+{
+  "dataset": "code_ii",
+  "seed": 42,
+  "learning_rate": 1e-06,
+  "weight_decay": 0.0001,
+  "batch_size": 4,
+  "gradient_accumulation_steps": 8,
+  "max_epochs": 50,
+  "patience": 10,
+  "num_workers": 2,
+  "freeze_feature_extractor": true,
+  "window_aggregation": "mean_logits",
+  "checkpoint_selection": "validation_macro_auroc",
+  "loss": "positive-weighted BCEWithLogitsLoss",
+  "device": "cuda",
+  "mixed_precision": true,
+  "pretrained_checkpoint": "/content/checkpoints/ecg-fm/mimic_iv_ecg_physionet_pretrained.pt",
+  "positive_class_weights": {
+    "normal": 1.6140373945236206,
+    "af_afl": 47.721073150634766,
+    "av_block_1": 58.43536376953125,
+    "lbbb": 58.25925827026367,
+    "rbbb": 35.59652328491211
+  },
+  "pretraining_overlap_warning": "ECG-FM was pretrained on MIMIC-IV-ECG and PhysioNet 2021; interpret MIMIC and related PhysioNet performance accordingly."
+}

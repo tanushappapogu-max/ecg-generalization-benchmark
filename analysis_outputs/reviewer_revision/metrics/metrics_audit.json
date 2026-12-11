@@ -1,0 +1,41 @@
+{
+  "status": "COMPLETE_FROM_SAVED_CELL_TABLES",
+  "training_performed": false,
+  "schema_version": 1,
+  "primary_endpoint_aggregation": "max_abnormal",
+  "primary_model_set": "from_scratch",
+  "primary_comparator": "five_label_macro_auroc_binary_eligible_records",
+  "relative_reduction_denominator": "positive matched five-label generalization gap",
+  "negative_gap_policy": "retain absolute gaps; relative reduction undefined for nonpositive comparator gap",
+  "aggregation": "equal weight per architecture and ordered external direction; no record-count weighting",
+  "sources": {
+    "mapping": {
+      "path": "analysis_outputs/reviewer_posthoc_mapping/posthoc_mapping_matrix_long.csv",
+      "sha256": "23753daa9f44cc020b8b1960963b3c378b38b7bcb7f02d2dbe085ab0e4d01d6d"
+    },
+    "binary": {
+      "path": "analysis_outputs/reviewer_posthoc_binary/posthoc_binary_matrix_long.csv",
+      "sha256": "c41bad6b8e3d78be12bdb0d757a29705ebce629cc7944a286cab4da2c5c2a9f4"
+    }
+  },
+  "output_row_counts": {
+    "model_summary": 6,
+    "endpoint_summary": 18,
+    "endpoint_decomposition_cells": 240,
+    "endpoint_decomposition_sources": 90,
+    "endpoint_record_counts": 15,
+    "ecg_fm_code_target": 5
+  },
+  "cross_table_checks": [
+    "original five-label AUROC agrees to 1e-12",
+    "original cohort record counts agree"
+  ],
+  "limits": [
+    "Saved tables describe single source fits; model order has no training-seed uncertainty.",
+    "Intervals cannot be recovered from aggregate AUROC tables; source fits and target cohorts are shared.",
+    "Binary endpoint is any of four benchmark abnormalities versus the retained normal proxy, not all clinical abnormalities.",
+    "Normal-abnormal endpoint is collapsed from fixed scores; no binary classifier was trained.",
+    "Endpoint changes alter the task and cannot quantify a causal fraction of shift removed by harmonization.",
+    "Historical binary summary schema 1 uses unmatched all-record reductions; use explicit matched fields in these reports."
+  ]
+}

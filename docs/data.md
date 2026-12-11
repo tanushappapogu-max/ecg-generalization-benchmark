@@ -151,6 +151,29 @@ for PTB-XL, CPSC2018, Georgia, MIMIC, and CODE respectively. CPSC2018 and
 Georgia use recording-level surrogate subject IDs, so a metadata check cannot
 prove patient independence for those sources.
 
+## Path completeness is a separate check
+
+Run `python scripts/revision_preflight.py` with explicit signal-root overrides
+to check every manifest record's array/container path or WFDB header and its
+referenced waveform files. This is a metadata/path audit. A present HDF5 file
+does not establish that all manifest exam IDs exist, and a present waveform
+does not establish valid units, lead order, duration or finite values.
+
+If official files are present but the frozen manifest names missing NumPy
+exports, create the separate WFDB-adapted manifest described above. Do not mark
+those missing exports as available merely because another waveform format is
+on disk, and do not overwrite the frozen cohort to hide a storage mismatch.
+
+For future subset experiments, retain patient-disjoint validation and test
+cohorts, draw new training patients from the remaining eligible pool, and record
+selection seed separately from model training seed. Report native-label
+availability explicitly; an unobserved diagnosis is not a confirmed negative.
+
+The [training handoff](training_handoff.md) records the current revision's local
+path checks and unresolved data requirements. No new clinical approval or
+consent is inferred from this path audit. Dataset access and any redistribution
+remain subject to the original source terms and governance documentation.
+
 To adapt the selection method to a new dataset, read
 [reusable_patient_stratified_sampler.md](reusable_patient_stratified_sampler.md).
 Save a new manifest and mapping version rather than changing the existing

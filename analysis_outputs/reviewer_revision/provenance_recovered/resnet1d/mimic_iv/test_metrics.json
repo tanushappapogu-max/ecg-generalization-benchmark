@@ -1,0 +1,15 @@
+{
+  "architecture": "resnet1d",
+  "dataset": "mimic_iv",
+  "task": "five_label",
+  "test_record_count": 5000,
+  "test_macro_auroc": 0.9682621679415634,
+  "test_auroc_NSR": 0.9757285266430046,
+  "test_auroc_AFIB_AFL": 0.979629527179771,
+  "test_auroc_IAVB": 0.9483323125516258,
+  "test_auroc_LBBB": 0.9567707894810699,
+  "test_auroc_RBBB": 0.9808496838523459,
+  "test_loss": 0.421146457195282,
+  "checkpoint_path": "/content/drive/MyDrive/LSTS ECG Generalization Benchmark \u2014 START HERE/03_RESULTS_AND_MODEL_OUTPUTS/MASTER_COLAB_RUNS/full/01_FIVE_CLASS_CHECKPOINTS/resnet1d/mimic_iv/best_checkpoint.pt",
+  "status": "COMPLETE"
+}

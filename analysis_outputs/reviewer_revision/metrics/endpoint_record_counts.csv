@@ -1,0 +1,16 @@
+aggregation,target_dataset,record_count_original,record_count_scored,excluded_all_zero_count
+max_abnormal,code_ii,5000,2321,2679
+max_abnormal,cpsc2018,688,496,192
+max_abnormal,georgia,1034,403,631
+max_abnormal,mimic_iv,5000,4732,268
+max_abnormal,ptbxl,2198,1267,931
+noisy_or,code_ii,5000,2321,2679
+noisy_or,cpsc2018,688,496,192
+noisy_or,georgia,1034,403,631
+noisy_or,mimic_iv,5000,4732,268
+noisy_or,ptbxl,2198,1267,931
+one_minus_normal,code_ii,5000,2321,2679
+one_minus_normal,cpsc2018,688,496,192
+one_minus_normal,georgia,1034,403,631
+one_minus_normal,mimic_iv,5000,4732,268
+one_minus_normal,ptbxl,2198,1267,931

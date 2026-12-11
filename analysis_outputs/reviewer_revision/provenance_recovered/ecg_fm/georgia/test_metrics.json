@@ -1,0 +1,14 @@
+{
+  "architecture": "ECG-FM",
+  "dataset": "georgia",
+  "test_record_count": 1034,
+  "test_macro_auroc": 0.9663956337482091,
+  "test_auroc_NSR": 0.946120073174788,
+  "test_auroc_AFIB_AFL": 0.9388865427927928,
+  "test_auroc_IAVB": 0.9795356158992523,
+  "test_auroc_LBBB": 0.995355438007999,
+  "test_auroc_RBBB": 0.9720804988662132,
+  "test_loss": 0.5784053551231293,
+  "checkpoint_path": "/content/drive/MyDrive/LSTS ECG Generalization Benchmark \u2014 START HERE/03_RESULTS_AND_MODEL_OUTPUTS/MASTER_COLAB_RUNS/full/01_FIVE_CLASS_CHECKPOINTS/ecg_fm/georgia/best_checkpoint.pt",
+  "status": "COMPLETE"
+}

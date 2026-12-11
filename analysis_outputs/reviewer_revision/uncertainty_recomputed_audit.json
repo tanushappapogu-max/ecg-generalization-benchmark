@@ -1,0 +1,161 @@
+{
+  "status": "PARTIAL_ORIGINAL_PREDICTION_INTERVALS_RECOMPUTED",
+  "cells": [
+    {
+      "architecture": "resnet1d",
+      "source_dataset": "cpsc2018",
+      "target_dataset": "code_ii",
+      "record_count": 5000,
+      "patient_count": 4867,
+      "record_id_set_match": true,
+      "all_five_target_labels_match": true,
+      "max_absolute_auroc_difference_vs_reference": 1.1102230246251565e-16,
+      "metric_differences_vs_reference": {
+        "auroc_normal": 0.0,
+        "auroc_af_afl": 0.0,
+        "auroc_av_block_1": 0.0,
+        "auroc_lbbb": 0.0,
+        "auroc_rbbb": -1.1102230246251565e-16,
+        "macro_auroc": 1.1102230246251565e-16
+      },
+      "prediction_sha256": "e21d4672d6bc11ed82d7503896bc731e690439d1277ff48c77d26579ac1fa6c6",
+      "prediction_size_bytes": 388487,
+      "provider_file_id": "1LoOYMTRCUHwBK16vmzNyxwxS0HL4fs8m",
+      "provider_url": "https://drive.google.com/file/d/1LoOYMTRCUHwBK16vmzNyxwxS0HL4fs8m/view?usp=drivesdk",
+      "manifest_sha256": "29a94b779546915ceabaa4771184c9cc69eef324093db35613eae1bafeb916a9",
+      "raw_predictions_location": "output/reviewer_revision/original_predictions/resnet1d/cpsc2018__to__code_ii/test_predictions.csv"
+    },
+    {
+      "architecture": "ecg_fm",
+      "source_dataset": "code_ii",
+      "target_dataset": "mimic_iv",
+      "record_count": 5000,
+      "patient_count": 2327,
+      "record_id_set_match": true,
+      "all_five_target_labels_match": true,
+      "max_absolute_auroc_difference_vs_reference": 0.0,
+      "metric_differences_vs_reference": {
+        "auroc_normal": 0.0,
+        "auroc_af_afl": 0.0,
+        "auroc_av_block_1": 0.0,
+        "auroc_lbbb": 0.0,
+        "auroc_rbbb": 0.0,
+        "macro_auroc": 0.0
+      },
+      "prediction_sha256": "56f32e0f42482038981d512ecfa3f74ba544fe71c1d597c81416ac901646573d",
+      "prediction_size_bytes": 343741,
+      "provider_file_id": "1KCepak7VSq550PmJItutWoyTgYtpQnPE",
+      "provider_url": "https://drive.google.com/file/d/1KCepak7VSq550PmJItutWoyTgYtpQnPE/view?usp=drivesdk",
+      "manifest_sha256": "79bd5ccaaeae8d6f147ffb89e61b3ccabe805f2db914b690818aee70b989ebfe",
+      "raw_predictions_location": "output/reviewer_revision/original_predictions/ecg_fm/code_ii__to__mimic_iv/test_predictions.csv"
+    },
+    {
+      "architecture": "ecg_fm",
+      "source_dataset": "mimic_iv",
+      "target_dataset": "mimic_iv",
+      "record_count": 5000,
+      "patient_count": 2327,
+      "record_id_set_match": true,
+      "all_five_target_labels_match": true,
+      "max_absolute_auroc_difference_vs_reference": 1.1102230246251565e-16,
+      "metric_differences_vs_reference": {
+        "auroc_normal": 0.0,
+        "auroc_af_afl": 0.0,
+        "auroc_av_block_1": 0.0,
+        "auroc_lbbb": 0.0,
+        "auroc_rbbb": 0.0,
+        "macro_auroc": 1.1102230246251565e-16
+      },
+      "prediction_sha256": "d9de8a9a153c4a67c7b0ef71037e297ca8f09998bda5ee025878e0927b2fd01b",
+      "prediction_size_bytes": 391266,
+      "provider_file_id": "1jfHeRHxFsX2_OKq7fzr9Cla7BFheVK6w",
+      "provider_url": "https://drive.google.com/file/d/1jfHeRHxFsX2_OKq7fzr9Cla7BFheVK6w/view?usp=drivesdk",
+      "manifest_sha256": "79bd5ccaaeae8d6f147ffb89e61b3ccabe805f2db914b690818aee70b989ebfe",
+      "raw_predictions_location": "output/reviewer_revision/original_predictions/ecg_fm/mimic_iv__to__mimic_iv/test_predictions.csv"
+    },
+    {
+      "architecture": "ecg_fm",
+      "source_dataset": "georgia",
+      "target_dataset": "mimic_iv",
+      "record_count": 5000,
+      "patient_count": 2327,
+      "record_id_set_match": true,
+      "all_five_target_labels_match": true,
+      "max_absolute_auroc_difference_vs_reference": 0.0,
+      "metric_differences_vs_reference": {
+        "auroc_normal": 0.0,
+        "auroc_af_afl": 0.0,
+        "auroc_av_block_1": 0.0,
+        "auroc_lbbb": 0.0,
+        "auroc_rbbb": 0.0,
+        "macro_auroc": 0.0
+      },
+      "prediction_sha256": "df3a943179c25329c96827d49ab2c0c25cedaf7083d480a08ad488b12406223f",
+      "prediction_size_bytes": 368315,
+      "provider_file_id": "1MRTbiHdHxiAyYnqX5scYOIDfgJYm1mn3",
+      "provider_url": "https://drive.google.com/file/d/1MRTbiHdHxiAyYnqX5scYOIDfgJYm1mn3/view?usp=drivesdk",
+      "manifest_sha256": "79bd5ccaaeae8d6f147ffb89e61b3ccabe805f2db914b690818aee70b989ebfe",
+      "raw_predictions_location": "output/reviewer_revision/original_predictions/ecg_fm/georgia__to__mimic_iv/test_predictions.csv"
+    },
+    {
+      "architecture": "ecg_fm",
+      "source_dataset": "cpsc2018",
+      "target_dataset": "mimic_iv",
+      "record_count": 5000,
+      "patient_count": 2327,
+      "record_id_set_match": true,
+      "all_five_target_labels_match": true,
+      "max_absolute_auroc_difference_vs_reference": 0.0,
+      "metric_differences_vs_reference": {
+        "auroc_normal": 0.0,
+        "auroc_af_afl": 0.0,
+        "auroc_av_block_1": 0.0,
+        "auroc_lbbb": 0.0,
+        "auroc_rbbb": 0.0,
+        "macro_auroc": 0.0
+      },
+      "prediction_sha256": "afe65055f9366502997b8500cdb1e4727d40f5b9d9e72ed29e5bf9e83548c7aa",
+      "prediction_size_bytes": 342448,
+      "provider_file_id": "1m_6NyMoVAavPS-Y-4CGdpuu5qiAYCxpY",
+      "provider_url": "https://drive.google.com/file/d/1m_6NyMoVAavPS-Y-4CGdpuu5qiAYCxpY/view?usp=drivesdk",
+      "manifest_sha256": "79bd5ccaaeae8d6f147ffb89e61b3ccabe805f2db914b690818aee70b989ebfe",
+      "raw_predictions_location": "output/reviewer_revision/original_predictions/ecg_fm/cpsc2018__to__mimic_iv/test_predictions.csv"
+    },
+    {
+      "architecture": "ecg_fm",
+      "source_dataset": "ptbxl",
+      "target_dataset": "mimic_iv",
+      "record_count": 5000,
+      "patient_count": 2327,
+      "record_id_set_match": true,
+      "all_five_target_labels_match": true,
+      "max_absolute_auroc_difference_vs_reference": 0.0,
+      "metric_differences_vs_reference": {
+        "auroc_normal": 0.0,
+        "auroc_af_afl": 0.0,
+        "auroc_av_block_1": 0.0,
+        "auroc_lbbb": 0.0,
+        "auroc_rbbb": 0.0,
+        "macro_auroc": 0.0
+      },
+      "prediction_sha256": "018ec210b89dfec815c67c2978f3fb5beea245e18b3bd3d968dce0c99270c4b9",
+      "prediction_size_bytes": 326901,
+      "provider_file_id": "1cSMj1A0fHavXxX157M_hPiK70ufg1AIb",
+      "provider_url": "https://drive.google.com/file/d/1cSMj1A0fHavXxX157M_hPiK70ufg1AIb/view?usp=drivesdk",
+      "manifest_sha256": "79bd5ccaaeae8d6f147ffb89e61b3ccabe805f2db914b690818aee70b989ebfe",
+      "raw_predictions_location": "output/reviewer_revision/original_predictions/ecg_fm/ptbxl__to__mimic_iv/test_predictions.csv"
+    }
+  ],
+  "bootstrap_replicates": 1000,
+  "seed": 42,
+  "uncertainty_scope": "patient_sampling_conditional_on_fixed_original_models",
+  "reference_sha256": "23753daa9f44cc020b8b1960963b3c378b38b7bcb7f02d2dbe085ab0e4d01d6d",
+  "cohort_draw_policy": "same_seed_and_sorted_record_cohort_reuse_patient_draws_across_source_models_on_same_target",
+  "not_completed": [
+    "all other matrix cells",
+    "training-seed variance",
+    "aggregate generalization-gap intervals",
+    "independent verification of original checkpoint identity"
+  ],
+  "data_handling": "Raw predictions remain in ignored output/; committed artifacts contain aggregate metrics and provenance only."
+}

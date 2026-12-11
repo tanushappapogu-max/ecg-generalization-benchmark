@@ -1,0 +1,64 @@
+{
+  "dataset_count": 5,
+  "ordered_pair_count": 20,
+  "indicator_design_columns": 4,
+  "indicator_design_rank": 3,
+  "source_target_design_columns": 9,
+  "source_target_design_rank": 9,
+  "source_target_plus_indicators_columns": 12,
+  "source_target_plus_indicators_rank": 10,
+  "indicators": {
+    "PS": {
+      "values": [
+        0,
+        1
+      ],
+      "constant": false,
+      "adds_rank_beyond_source_target": true,
+      "rank_with_indicator": 10
+    },
+    "DS": {
+      "values": [
+        0,
+        1
+      ],
+      "constant": false,
+      "adds_rank_beyond_source_target": false,
+      "rank_with_indicator": 9
+    },
+    "LS": {
+      "values": [
+        1
+      ],
+      "constant": true,
+      "adds_rank_beyond_source_target": false,
+      "rank_with_indicator": 9
+    }
+  },
+  "ds_exactly_code_involvement": true,
+  "interpretation": "Rank increments describe algebraic estimability only; no effects were fitted.",
+  "analysis_type": "saved_table_descriptive_design_audit_no_training",
+  "external_model_cell_count": 80,
+  "architecture_count": 4,
+  "dependence": {
+    "note": "Cells share trained source models, source diagonals, and target test cohorts. They are not independent dataset replications.",
+    "external_targets_per_architecture_source": [
+      4
+    ],
+    "source_models_per_target_per_architecture": [
+      4
+    ]
+  },
+  "anova": {
+    "status": "not_recomputed",
+    "reason": "The exact original ANOVA grouping/analysis inputs are not established by retained code. No unverified procedure or p-value is substituted.",
+    "interpretation": "An ordinary cell-level one-way ANOVA would ignore the shared source/target structure; nonsignificance is not evidence of no effect."
+  },
+  "limitations": [
+    "LS is a raw annotation-schema difference flag, not a measurement of label-prevalence shift or label noise.",
+    "MIMIC demographic counts represent a published full cohort rather than the selected benchmark cohort.",
+    "Device metadata are incomplete; a DS value of zero is not proof of identical hardware.",
+    "Only five datasets are included; algebraically estimable effects would remain observational and highly design-dependent.",
+    "The composite score uses declared weights and does not estimate causal shares of the generalization gap."
+  ]
+}

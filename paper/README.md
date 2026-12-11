@@ -16,6 +16,16 @@ SHA-256 is `c3bad1ba70d71c96038a48e55df629ebf7e2965b535e126475adb5c8a3d2d059`.
 Anonymous drafts, earlier venue versions, and replacement workflow drawings are
 outside this publication package.
 
+The attached MakingSense reviews concern a separate submission version. The
+exact rejected PDF and its original run provenance have not yet been reconciled
+with this proceedings package. Current repository defaults are not proof of the
+settings used for either manuscript.
+
+The [separate revision draft](revision/README.md) uses recovered archived source
+and current aggregate audits. Its provenance and unresolved evidence requirements
+are explicit. It does not replace this publication or establish the identity of
+the exact workshop upload.
+
 ## Original figures
 
 These PDFs preserve the vector artwork extracted directly from the bundled
@@ -55,10 +65,26 @@ The poster's branding was edited for this repository; the proceedings PDF is
 unchanged. One existing reporting difference is retained rather than silently
 rewritten: the poster gives the shift-group ANOVA p-value as 0.87, while the
 proceedings text on page 5 gives 0.14. Both describe a nonsignificant result.
+The review labels 0.14 as the F statistic and 0.87 as the p-value. This may
+explain the reporting difference, but an exact correction requires reconstructing
+the original grouping and test inputs. Neither a nonsignificant result nor a
+replacement regression identifies separate population, device and label effects
+from the current confounded five-dataset design.
 The published Figure 3 also plots ECG-FM alongside the other models, whereas
 its caption specifies the three from-scratch models as the direct comparison.
 Use the final paper and saved numerical tables to interpret these distinctions;
 the cleanup does not change experimental results.
+
+## Revision interpretation
+
+The [scope guide](../docs/benchmark_scope.md) and
+[review response matrix](../docs/reviewer_response_matrix.md) distinguish corrected
+repository interpretation from missing experimental evidence. Single-run model
+ordering is unresolved across training seeds; the binary endpoint is a post-hoc
+collapse of four benchmark abnormalities and a source-specific normal proxy.
+The matched 22.5% pooled gap reduction includes ECG-FM. The corresponding
+from-scratch-only summary is 35.1%, and ECG-FM alone is 1.8%. These are descriptive
+summaries, not estimates of the fraction of domain shift caused by labels.
 
 The publication and third-party artwork retain their original rights; the
 repository's MIT code license does not relicense them.

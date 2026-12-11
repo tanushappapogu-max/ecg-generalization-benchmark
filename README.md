@@ -64,6 +64,11 @@ You can inspect the saved results and run the table-based analyses without
 downloading ECG waveforms. Repeating training requires the original data and,
 for ECG-FM, its pretrained checkpoint and model dependencies.
 
+The benchmark makes transfer direction, endpoint definitions, and pretraining
+exposure explicit within one evaluation protocol. Its five findings cover a
+limited diagnostic task; they do not establish performance across all ECG
+diagnoses. See the [scope and interpretation guide](docs/benchmark_scope.md).
+
 ## Benchmark pipeline
 
 <p align="center">
@@ -191,18 +196,50 @@ These values average each model's 20 ordered external transfers from the
 `consensus_five_class` rows in the
 [complete reference table](analysis_outputs/reviewer_posthoc_mapping/posthoc_mapping_matrix_long.csv).
 They summarize the saved runs, without uncertainty across independent training
-seeds. **The direct model comparison is between the three models trained from
-scratch.** ECG-FM is a separate pretraining-exposure case study because its
-pretraining included four benchmark datasets.
+seeds. The 0.0047 AUROC difference between ResNet1D and InceptionTime is an
+observed single-run difference; a repeatable ordering is unresolved.
+**The direct model comparison is between the three models trained from
+scratch.** ECG-FM is a separate pretraining-exposure case study because the
+reported pretraining includes four benchmark datasets. Dataset inclusion is
+distinct from verified record-level overlap. Recovered original run policies
+verify a frozen convolutional feature extractor with trainable context encoder
+and classification head. Exact checkpoint lineage and the rejected upload's
+identity remain unverified; see the [artifact provenance record](docs/artifact_provenance.md).
+
+The consensus-mapping value **0.9024** averages the external AUROCs of all four
+models. **0.9238** is ResNet1D's external mean alone. They use different model
+sets and are not conflicting estimates of the same quantity.
 
 For source `i` and target `j`, the gap is `AUROC(i → i) − AUROC(i → j)`.
 Negative gaps are retained. Normal-versus-abnormal and alternative-endpoint
 analyses reuse fixed predictions; the paper's binary result does not come from
-training a separate binary classifier.
+training a separate binary classifier. This binary endpoint asks whether any of
+the four benchmark abnormalities is present among retained labeled records; it
+does not identify every clinically abnormal ECG.
+
+| Matched-record model set | Five-label external AUROC | Binary external AUROC | Five-label gap | Binary gap | Relative gap reduction |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Three from-scratch models | 0.93071 | 0.93884 | 0.04062 | 0.02638 | 35.1% |
+| ECG-FM case study | 0.91142 | 0.90590 | 0.07391 | 0.07259 | 1.8% |
+| All four models (historical pooled headline) | 0.92589 | 0.93060 | 0.04894 | 0.03793 | 22.5% |
+
+These are equally weighted external-cell summaries of the saved runs, with the
+five-label and binary metrics calculated on matched retained records. The
+all-model mean gap falls for 10 of the 20 transfer directions and rises for the
+other 10. A smaller gap can also reflect a lower source-diagonal AUROC; it does
+not by itself demonstrate better external performance or removal of label noise.
+For ECG-FM, the gap shrinks even though both source and external AUROC decrease
+under the changed endpoint.
+The [analysis guide](analysis_outputs/README.md) separates this comparison from
+historical summaries using unmatched record sets.
 
 Population, device, and label-schema indicators describe each transfer. The
 optional weighted composite score is a sensitivity convention, without a causal
 interpretation. Definitions are in [the shift methodology](results/shift_metadata/METHOD.md).
+Label-schema coding is constant across external pairs, and device coding tracks
+comparisons involving CODE-15%. These indicators cannot isolate independent
+label or device effects from the current design. A nonsignificant group test
+does not establish that these effects are absent.
 See the [analysis guide](analysis_outputs/README.md) for saved results,
 prevalence checks, and input requirements.
 
@@ -224,8 +261,12 @@ prevalence checks, and input requirements.
 | [code15/](code15/README.md) | CODE-15% download helper |
 
 Raw waveforms, pretrained weights, training checkpoints, and per-record
-predictions are external artifacts. Obtain them through their original access
-processes. The [paper package](paper/README.md) identifies the final publication;
+predictions have source-specific access requirements. Original configurations,
+parameter policies, test metrics and histories have now been recovered for all
+20 source fits. Six targeted prediction cells have been reconciled against the
+frozen manifests and canonical AUROCs; this is partial prediction coverage, not
+a complete recovered matrix. The [artifact audit](docs/artifact_provenance.md)
+records coverage and remaining lineage limits. The [paper package](paper/README.md) identifies the final publication;
 plot reproductions write to `output/` and never replace its original figures.
 
 ## Scope and limitations
@@ -234,7 +275,19 @@ This repository supports the experiments reported in IEEE BIBM 2026. ECG-FM's
 pretraining overlap, incomplete cross-dataset duplicate checks, source-specific
 label definitions, and acquisition metadata remain limitations. No completed
 second foundation-model comparison or causal shift decomposition is claimed.
-This is research code, without clinical validation.
+Rare-class uncertainty needs original per-record predictions; new intervals
+cover the six recovered targeted cells, while broader coverage remains incomplete.
+Saved aggregate metrics alone do not recover it. CPSC2018 and Georgia splits do not establish patient
+independence. Broader endpoints, training-seed variance, subset robustness and
+preprocessing robustness require additional experiments. This is research code,
+without clinical validation.
+
+The [review response matrix](docs/reviewer_response_matrix.md) records what can
+be corrected from existing artifacts and what remains blocked. The
+[training handoff](docs/training_handoff.md) separates prepared run specifications
+from experiments actually executed. Original publication PDFs and reference
+tables remain historical artifacts; revision analyses do not silently overwrite
+them.
 
 For test commands and their limits, see the [validation record](docs/validation.md).
 

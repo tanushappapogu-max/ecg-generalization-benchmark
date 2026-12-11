@@ -1,0 +1,77 @@
+{
+  "status": "PARTIAL_HISTORICAL_INTERVALS_RESTORED",
+  "restored_rows": 450,
+  "architectures_with_historical_intervals": [
+    "ecg_fm",
+    "inception_time",
+    "transformer"
+  ],
+  "architectures_without_historical_intervals": [
+    "resnet1d"
+  ],
+  "original_per_record_predictions": "not_inputs_to_historical_restoration;consult_separate_uncertainty_recomputed_audit.json",
+  "not_recomputed": [
+    "historical confidence intervals"
+  ],
+  "not_recomputed_by_historical_restoration": [
+    "patient-cluster intervals",
+    "paired model differences",
+    "AP intervals",
+    "verification of historical bootstrap draws and record membership"
+  ],
+  "requires_training": [
+    "training-seed variance"
+  ],
+  "warnings": [
+    "Historical recording-level intervals are not patient-cluster intervals or training-seed uncertainty.",
+    "Counts come from frozen test manifests; matching archived metrics/counts does not prove identical record membership.",
+    "Missing-architecture intervals must not be inferred from other architectures."
+  ],
+  "reference_sha256": "23753daa9f44cc020b8b1960963b3c378b38b7bcb7f02d2dbe085ab0e4d01d6d",
+  "sources": [
+    {
+      "path": "data/week2/code_ii_week2.csv",
+      "sha256": "29a94b779546915ceabaa4771184c9cc69eef324093db35613eae1bafeb916a9"
+    },
+    {
+      "path": "data/week2/cpsc2018_week2.csv",
+      "sha256": "b6b6ddf9ec4f08205bfd967e03bfb3ca03c719ccb05ebcc1b9e274bb78ce2922"
+    },
+    {
+      "path": "data/week2/georgia_week2.csv",
+      "sha256": "af8e002508204bd7e5802c5552c1ef9953f892138b4daa8e791e2791ccab56cb"
+    },
+    {
+      "path": "data/week2/mimic_iv_week2.csv",
+      "sha256": "79bd5ccaaeae8d6f147ffb89e61b3ccabe805f2db914b690818aee70b989ebfe"
+    },
+    {
+      "path": "data/week2/ptbxl_week2.csv",
+      "sha256": "54342e6a2e697706958fef09668e2c72a34f294b91790b3c685fdc5d8cad2727"
+    },
+    {
+      "path": "analysis_outputs/reviewer_revision/uncertainty_sources/ecg_fm_bootstrap_ci.csv",
+      "sha256": "fdd4a81917a77edda6aa011751d21daf79b70da6b3833201a78a3bca446a559c"
+    },
+    {
+      "path": "analysis_outputs/reviewer_revision/uncertainty_sources/ecg_fm_five_label.csv",
+      "sha256": "e7420dc43914c9b15418f5ad1479bdd80efb9208652fef408c4077e38e1f5843"
+    },
+    {
+      "path": "analysis_outputs/reviewer_revision/uncertainty_sources/inception_time_bootstrap_ci.csv",
+      "sha256": "263f89b6152d718d821f2d821a640cf20125966e33d14dd869ad41f9749b0ebe"
+    },
+    {
+      "path": "analysis_outputs/reviewer_revision/uncertainty_sources/inception_time_five_label.csv",
+      "sha256": "2d41ad5a02cccd56190cab0883d6bc166df015ae5886c05bc0ca255cdf78e8f3"
+    },
+    {
+      "path": "analysis_outputs/reviewer_revision/uncertainty_sources/transformer_bootstrap_ci.csv",
+      "sha256": "6c85b9f5061b63e61923af202562f90698474c6675ddc9bfdb569edc36c90b4f"
+    },
+    {
+      "path": "analysis_outputs/reviewer_revision/uncertainty_sources/transformer_five_label.csv",
+      "sha256": "8ffea1cadd3d1ac9f4ec3ce410374fe4ad92016d186ae53398f09c341658a2e9"
+    }
+  ]
+}

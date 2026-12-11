@@ -94,5 +94,29 @@ def test_bootstrap_metric_emits_macro_and_per_class_intervals():
         "macro_auroc",
         "auroc_af_afl",
         "auroc_normal",
+        "macro_ap",
+        "ap_af_afl",
+        "ap_normal",
     }
     assert all(0 <= row["ci_95_lower"] <= row["ci_95_upper"] <= 1 for row in rows)
+
+
+def test_cell_bootstrap_requires_explicit_fallback_and_reuses_target_draws(tmp_path):
+    from src.evaluation.week3_analysis import bootstrap_all_cells
+
+    matrix = tmp_path / "matrix.csv"
+    pd.DataFrame({"source_dataset": ["left", "right"], "target_dataset": ["target", "target"]}).to_csv(matrix, index=False)
+    frame = pd.DataFrame({"record_id": ["a", "b", "c", "d"],
+                          "target_rare": [0, 0, 0, 1], "probability_rare": [.1, .2, .3, .9]})
+    for source in ("left", "right"):
+        folder = tmp_path / "predictions" / f"{source}__to__target"
+        folder.mkdir(parents=True)
+        (frame if source == "left" else frame.iloc[::-1]).to_csv(folder / "test_predictions.csv", index=False)
+    with pytest.raises(ValueError, match="allow-record-bootstrap"):
+        bootstrap_all_cells({"a": matrix}, replicates=20, seed=1)
+    rows = bootstrap_all_cells({"a": matrix}, replicates=20, seed=1, allow_record_bootstrap=True)
+    left = rows.loc[rows.source_dataset.eq("left")].set_index("metric")
+    right = rows.loc[rows.source_dataset.eq("right")].set_index("metric")
+    assert left.bootstrap_valid_replicates.equals(right.bootstrap_valid_replicates)
+    assert left.ci_95_lower.equals(right.ci_95_lower)
+    assert left.ci_95_upper.equals(right.ci_95_upper)

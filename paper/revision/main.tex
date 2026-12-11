@@ -1,0 +1,231 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\hypersetup{hidelinks}
+\def\UrlFont{\rmfamily}
+\graphicspath{{figures/}}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\dblfloatpagefraction}{0.8}
+
+\title{A Directional Benchmark for Cross-Dataset Generalization in 12-Lead ECG Classification: Endpoint Definitions and Evaluation Limits}
+\author{}
+
+\begin{document}
+\maketitle
+\begin{center}
+\fbox{\parbox{0.94\columnwidth}{\textbf{DRAFT---no new training.} This revision reanalyzes saved results, recovered run metadata and predictions, and frozen manifests. It is derived from the archived AI4BioSig source, not a verified copy of the rejected MakingSense upload. Training-seed variability and the complete final-matrix artifact lineage remain unresolved.}}
+\end{center}
+
+\begin{abstract}
+Cross-dataset ECG evaluation depends on the direction of transfer and the diagnostic task being measured. We examine five public 12-lead ECG datasets under a common signal representation and a five-endpoint mapping. Saved single-run results cover three architectures trained from scratch and a separate ECG-FM pretraining-exposure case study. Mean external macro-AUROC was 0.9238 for ResNet1D, 0.9192 for InceptionTime, and 0.8792 for a Transformer. These point estimates do not establish a repeatable architecture ranking because training-seed uncertainty is unavailable. Collapsing fixed predictions to any of four benchmark abnormalities versus a retained normal proxy reduced the matched-record gap from 0.0406 to 0.0264 across the from-scratch models (35.1\%). Including ECG-FM gives the historical four-model reduction of 22.5\%, with improvement in only half of the 20 directional pair means. The binary analysis excludes recordings without any mapped endpoint and is not a retrained binary classification experiment. An audit of shift indicators shows that the label-schema flag is constant and the device flag is confounded with CODE participation; they cannot identify separate causes of transfer loss. The resulting benchmark supports inspection of direction, endpoint choice, and pretraining exposure, while identifying the additional experiments needed for stronger conclusions.
+\end{abstract}
+
+\section{Introduction}
+Evaluation on one ECG dataset cannot describe performance on every external source. Public datasets differ in diagnostic annotations, acquisition conditions, patient populations, and the records retained by a benchmark \cite{wagner2020,alday2020,gow2023,code15}. A reproducible comparison therefore needs the exact mapping and source-to-target results behind its summary score.
+
+This work assembles a five-dataset directional evaluation using PTB-XL, CPSC2018, Georgia, MIMIC-IV-ECG, and CODE-15\%. Each architecture has five source fits, each evaluated on five targets. The 25 cells include five source-held-out diagonals and 20 external directions. We examine three from-scratch architectures separately from ECG-FM because its reported pretraining sources include four benchmark datasets \cite{mckeen2025,reyna2021}.
+
+The benchmark's contribution is the combination of an explicit endpoint mapping, complete directional results, and inspectable endpoint sensitivity. It does not introduce a new classifier or identify causal components of dataset shift. This revision adds an audit of numerical aggregation, endpoint eligibility, metadata separation, and the estimability of shift indicators. It also makes the distinction between saved single-run observations and evidence across repeated training explicit.
+
+\section{Related Work and Scope}
+Cross-dataset evaluation already appears in ECG research. BenchMD evaluates out-of-distribution medical data, including ECGs, and Cardioformer reports cross-dataset ECG results \cite{wantlin2023,mobin2025}. The PhysioNet Challenges bring heterogeneous sources into shared ECG classification tasks \cite{alday2020,reyna2021}. Our benchmark complements these efforts by exposing all ordered directions among the included sources and rescoring fixed predictions under explicit endpoint rules. Dataset count alone does not establish novelty, and we make no claim to the first cross-dataset or harmonized ECG benchmark.
+
+ECG-FM provides an open pretrained ECG representation \cite{mckeen2025}. Pretraining exposure changes the interpretation of external evaluation. Inclusion of a dataset in pretraining is distinct from verified overlap with the exact downstream test records; the latter requires checkpoint- and record-level provenance. We therefore report ECG-FM as an exposure case study rather than a controlled comparison with the from-scratch models. A broader pretrained comparison and substantive extension beyond the existing BIBM publication remain future work.
+
+\section{Benchmark Definition}
+\subsection{Cohorts, Signals, and Splits}
+The frozen manifest counts are shown in Table~\ref{tab:cohorts}. The current pipeline represents signals as 12 canonical leads, 10 seconds, 500 Hz, in millivolts. CODE is distributed at 400 Hz and resampled to this contract. A common representation does not establish that acquisition hardware or signal quality is equivalent. Resampling and subsampling robustness have not been established by new experiments in this revision.
+
+\begin{table}[t]
+\centering\small
+\caption{Frozen manifest cohorts and identifier-based split policy. Record-level surrogates do not establish patient independence.}
+\label{tab:cohorts}
+\begin{tabular}{lrrrl}
+\toprule
+Dataset & Train & Val. & Test & Split basis\\
+\midrule
+PTB-XL & 17,418 & 2,183 & 2,198 & Patient folds\\
+CPSC2018 & 5,501 & 688 & 688 & Record IDs\\
+Georgia & 8,275 & 1,035 & 1,034 & Record IDs\\
+MIMIC & 40,000 & 5,000 & 5,000 & Patient IDs\\
+CODE & 40,000 & 5,000 & 5,000 & Patient IDs\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+PTB-XL uses official patient folds 1--8 for training, 9 for validation, and 10 for testing. MIMIC and CODE manifests use patient-aware splits. CPSC2018 and Georgia use recording-level surrogate identifiers because genuine patient IDs are unavailable in the retained indexing workflow. A new metadata audit found no within-dataset record IDs, supplied subject IDs, or signal paths crossing splits. This establishes separation only for the identifiers actually present. It does not rule out repeated patients represented by different surrogate IDs, waveform duplicates, or cross-dataset overlap. No complete waveform duplicate audit has been performed.
+
+\subsection{Endpoint Mapping and Eligibility}
+The five outputs are a source-specific normal/sinus-rhythm proxy, AF/AFL, first-degree AV block, LBBB, and RBBB. The repository records mapping versions and native-code rules. These are the selected common benchmark endpoints, not proof that every native vocabulary or clinical diagnosis has exactly the same five-member intersection. Normal ECG and sinus rhythm are not interchangeable concepts, and the common output name does not resolve their source-specific definitions.
+
+The five-label task is multi-label and retains all manifest records. An all-zero vector means that none of the five mapped labels is present; it does not establish a clinically normal ECG. For the post-hoc binary task, retain records with at least one positive mapped endpoint. A binary positive has any of AF/AFL, first-degree AV block, LBBB, or RBBB. Other eligible records have only the normal proxy and are binary negatives. A coannotation of normal and a benchmark abnormality is counted as binary positive. Record selection and annotation conflicts are part of the endpoint definition, not evidence of clinical adjudication.
+
+Table~\ref{tab:eligibility} reports the test-cohort consequence. For example, only 403 of 1,034 Georgia records are binary eligible, compared with 4,732 of 5,000 MIMIC records. Thus, even matched five-label versus binary comparisons concern an endpoint-selected cohort rather than every external recording. The binary task measures the four listed abnormalities, not all possible clinical abnormalities.
+
+\begin{table}[t]
+\centering\small
+\caption{Test endpoint eligibility from frozen manifests. Both five-label and binary metrics in the matched comparison use the eligible records. Coannotated means normal plus at least one benchmark abnormality.}
+\label{tab:eligibility}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrrr}
+\toprule
+Dataset & All zero & Coannotated & Eligible & Binary positive\\
+\midrule
+PTB-XL & 931 & 5 & 1,267 & 309\\
+CPSC2018 & 192 & 0 & 496 & 404\\
+Georgia & 631 & 0 & 403 & 228\\
+MIMIC & 268 & 875 & 4,732 & 1,560\\
+CODE & 2,679 & 0 & 2,321 & 408\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Model Provenance and Selection}
+Saved results cover InceptionTime, ResNet1D, a Transformer, and ECG-FM. The first three were trained from scratch. The retained benchmark tables represent one saved source fit per architecture and dataset; independent repeated-run evidence is unavailable. Differences in these tables must not be interpreted as established architecture advantages.
+
+Recovered configurations, parameter policies, histories and source-test metadata cover all 20 source runs. Each records seed 42, CUDA execution and completion. ECG-FM's original parameter policies resolve the adaptation ambiguity: 399,872 convolutional feature-extractor parameters were frozen while 89,977,989 context-encoder/head parameters were trainable. This was partial fine-tuning rather than a frozen entire backbone with only an adapter.
+
+Table~\ref{tab:training} reports recovered settings. All configurations specify a maximum of 50 epochs, patience 10, weight decay 0.0001 and mixed precision. Completed histories span 20--35 epochs. ECG-FM records source-validation macro-AUROC checkpoint selection, positive-weighted binary cross-entropy, and mean-logit aggregation across windows. The from-scratch model configurations use dropout 0.1; the Transformer uses patch size 50, embedding dimension 128, four layers, four attention heads and feed-forward dimension 256. Search spaces, numbers of tuning trials, GPU models, wall times and total GPU-hours are not established by these files. They must not be inferred from current defaults.
+
+\begin{table}[t]
+\centering\small
+\caption{Recovered configuration and parameter-policy metadata. Batch is per step; accumulation gives steps per optimizer update. All runs record seed 42 and CUDA.}
+\label{tab:training}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrrr}
+\toprule
+Model & Learning rate & Batch & Accum. & Trainable parameters\\
+\midrule
+ResNet1D & 0.001 & 32 & 1 & 1,842,757\\
+InceptionTime & 0.001 & 32 & 1 & 473,989\\
+Transformer & 0.0003 & 16 & 1 & 620,805\\
+ECG-FM & 0.000001 & 4 & 8 & 89,977,989\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Metadata provenance is not automatically exact final-matrix lineage. The recovered source-test macro-AUROCs differ from canonical diagonal entries by up to 0.00002065. We retain the canonical matrix for reported benchmark summaries and record these differences rather than silently replacing values. Targeted matrix prediction files undergo the separate record-, label-, and score-agreement checks described below.
+
+\subsection{Metrics and Aggregation}
+For each fitted architecture and source, cell performance is macro-AUROC across the five declared endpoints. The external mean gives equal weight to the 20 ordered directions. The signed gap for a source-to-target transfer is the fitted source model's held-out source macro-AUROC minus its target macro-AUROC.
+Negative gaps are retained. Each model's mean gap is its five-diagonal mean minus its 20-external-cell mean. Pooled results additionally weight architectures equally, rather than weighting by target record count. A smaller gap can arise from a lower source-diagonal score, so source and external performance must accompany the gap.
+
+For binary scoring, the primary aggregation is the maximum of the four saved abnormal-class probabilities. No binary model is retrained. Noisy-OR and one-minus-normal are alternative score rules reported as sensitivity analyses. The matched comparison recomputes five-label macro-AUROC on the same eligible records used by the binary endpoint. Its absolute reduction is the matched five-label gap minus the binary gap, and its relative reduction divides that difference by the positive matched five-label gap. Comparisons against the all-record five-label gap are separate, unmatched sensitivity results.
+
+The new metric audit derives summaries from committed cell tables and checks agreement of original cohort counts and five-label AUROC between those saved inputs. Aggregates alone do not recover prediction-level uncertainty. Intervals recomputed from recovered individual predictions remain conditional on the fitted models and do not measure variation across training seeds.
+
+\section{Results}
+\subsection{Single-Run External Performance}
+Table~\ref{tab:models} reports the observed means. ResNet1D's external point estimate exceeds InceptionTime's by approximately 0.0047. Their repeatable ordering is unresolved without training-seed variability. The Transformer has a lower saved mean, but this observation does not establish that the architecture is intrinsically less transferable; comparable tuning effort and complete final-matrix provenance remain unestablished.
+
+\begin{table}[t]
+\centering\small
+\caption{Observed five-label macro-AUROC, one saved fit per source. No training-seed intervals are available. ECG-FM is a separate exposure case study.}
+\label{tab:models}
+\begin{tabular}{lrrr}
+\toprule
+Model & Source diagonal & External & Gap\\
+\midrule
+ResNet1D & 0.9658 & 0.9238 & 0.0420\\
+InceptionTime & 0.9649 & 0.9192 & 0.0457\\
+Transformer & 0.9372 & 0.8792 & 0.0580\\
+\midrule
+ECG-FM & 0.9723 & 0.8875 & 0.0848\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The consensus external mean across all four models is 0.9024; this is a different aggregation from ResNet1D's 0.9238. The corresponding from-scratch pooled mean is 0.9074. These averages must not be substituted for one another when comparing endpoint rules.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth,keepaspectratio]{model_summary.pdf}
+\caption{Revised descriptive summary separating the from-scratch models from ECG-FM. Source-diagonal and external point estimates are shown without inferential error bars. The small saved difference between ResNet1D and InceptionTime is unresolved across training seeds. Generated from saved result tables without training.}
+\label{fig:model-summary}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.38\textheight,keepaspectratio]{fig2_four_model_heatmaps.pdf}
+\caption{Historical five-label point estimates for 100 evaluations, reproduced from the archived figure. Rows are sources and columns targets. These are single-run observations, without training-seed uncertainty. ECG-FM has different pretraining exposure and is not a controlled head-to-head baseline. The figure is retained for directional inspection; no new training or inference produced it.}
+\label{fig:heatmaps}
+\end{figure*}
+
+Figure~\ref{fig:heatmaps} shows direction-specific behavior. The historical four-model average is 0.892 for MIMIC-to-PTB-XL and 0.832 for the reverse direction. For ECG-FM, CODE-to-MIMIC is 0.692 and MIMIC-to-CODE is 0.891. These observed asymmetries motivate retaining each ordered direction rather than reducing a dataset pair to one number. They do not identify which population, signal, annotation, or optimization factor produced the difference.
+
+\subsection{Matched Endpoint Sensitivity}
+Table~\ref{tab:endpoint} separates the primary from-scratch comparison from ECG-FM and the historical four-model pool. Across the from-scratch models, the matched gap falls from 0.0406 to 0.0264 (35.1\%). Across all four, it falls from 0.0489 to 0.0379 (22.5\%). ECG-FM's matched reduction is 1.8\%, much smaller than those of the from-scratch models. These percentages use the matched five-label denominator, unlike legacy all-record sensitivity summaries.
+
+\begin{table}[t]
+\centering\small
+\caption{Matched-record gaps under max-abnormal binary scoring. Percentages are relative to the matched five-label gap. These are task changes evaluated with fixed saved scores, without binary retraining.}
+\label{tab:endpoint}
+\begin{tabular}{lrrr}
+\toprule
+Model set & Five-label gap & Binary gap & Reduction\\
+\midrule
+From scratch & 0.0406 & 0.0264 & 35.1\%\\
+ECG-FM & 0.0739 & 0.0726 & 1.8\%\\
+All four & 0.0489 & 0.0379 & 22.5\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The historical four-model gap decreases in 47 of 80 external model cells and increases in 33. Averaging across architectures gives ten improving and ten worsening ordered pairs. Every MIMIC-source pair mean improves, while every CPSC2018-source and Georgia-source pair mean worsens. This describes pair means, not uniform effects in every architecture cell.
+
+Gap reduction contains two components: the decrease in source-diagonal AUROC and the increase in external AUROC when changing the task. In the from-scratch pool, their absolute contributions are 0.00612 and 0.00812, respectively, summing to 0.01425. Thus, a smaller gap is not entirely an increase in external discrimination. ECG-FM's binary external mean decreases from 0.9114 to 0.9059 on eligible records, while its diagonal decreases more, from 0.9853 to 0.9785. Its small positive gap reduction therefore does not indicate improved external AUROC.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.30\textheight,keepaspectratio]{endpoint_directions.pdf}
+\caption{Matched-record endpoint gap changes by transfer direction, separating the primary from-scratch pool from the historical four-model pool. Positive values indicate smaller gaps rather than necessarily better external AUROC. Diagonals are not external transfers and are blank. Values are descriptive results from fixed saved scores, without retraining.}
+\label{fig:endpoint-directions}
+\end{figure*}
+
+Alternative endpoint rules produce a four-model external mean of 0.9020 for exclusive normal, 0.9316 when normal is removed, and 0.8866 when bundle branch blocks are merged, compared with 0.9024 for the consensus mapping. The observed from-scratch order is unchanged. Because the alternatives change endpoints and sometimes endpoint count, their absolute macro-AUROCs are task-specific diagnostics rather than directly comparable improvements in a fixed clinical task.
+
+\subsection{Prevalence and Probability Checks}
+The retained prevalence audit illustrates why AUROC alone is insufficient for rare endpoints. CPSC2018-trained ResNet1D on CODE AF/AFL has AUROC 0.971, observed AP 0.663, and source-prevalence-weighted AP 0.921. Its mean predicted probability is 10.0\%, against 103 positives among 5,000 target records (2.1\%). Weighting preserves records and scores and changes the evaluation mix; it is not a fitted target calibrator or evidence that prevalence alone caused the transfer behavior.
+
+Some class results involve as few as 84 positives. Counts alone cannot supply AUROC or AP intervals. This draft therefore treats these values as point estimates, with rare-class uncertainty still pending recovery of the original per-record predictions. Those intervals should use patient clusters where available and retain paired comparisons between methods and endpoint rules.
+
+\section{Shift Indicators and What They Cannot Identify}
+The recorded population flag PS thresholds a directed age/sex divergence; DS describes documented acquisition differences; LS indicates differing raw annotation conventions. LS is not the statistical definition of label-prevalence shift and does not measure label noise.
+
+The design audit finds LS equal to one for all 20 external pairs. It is therefore indistinguishable from an intercept in an external-gap regression. DS exactly indicates CODE as source or target, and on the external design it is the sum of the CODE source and CODE target indicators. It cannot isolate a device effect from other CODE-specific differences. An intercept plus four source and four target indicators has rank nine. Adding PS, DS, and LS gives 12 columns but rank ten: only PS adds rank. Algebraic estimability of PS does not establish causal identification or adequate power.
+
+The 80 external architecture cells share 20 ordered dataset pairs. Within each architecture, four gaps reuse a source fit and diagonal; four sources also share each target cohort. They are not 80 independent dataset replications. We report group composition and observed spread descriptively and withdraw the ordinary cell-level ANOVA as evidence for or against shift effects. The retained code does not establish the exact original ANOVA procedure, so this draft does not substitute a newly reconstructed F statistic or p-value for the historical reporting discrepancy. A mixed model cannot resolve constant or dataset-confounded covariates, and five datasets provide limited support for variance-component estimation.
+
+MIMIC demographic counts in the shift metadata describe a published full cohort rather than the selected 50,000-record manifest. Hardware metadata are incomplete for several sources. The weighted composite score remains an optional sensitivity convention; its declared weights cannot estimate causal shares of transfer loss.
+
+\section{Reproducibility and Remaining Experiments}
+Frozen manifests, versioned mappings, saved result tables, and analysis code are available in the repository. New no-training audits write separate reviewer-revision outputs; they do not overwrite the publication reference tables. The accompanying revision README identifies their paths. The metric audit records input hashes and checks 100 unique consensus cells. Metadata checks document identifier separation, endpoint eligibility, and label coannotation. The estimability audit records design ranks and group dependence.
+
+Configurations, parameter policies, histories and source-test metadata have now been recovered for all 20 source runs. They establish one recorded seed and the settings in Table~\ref{tab:training}; they do not establish an independent repeated-run study, tuning-search budgets, hardware models or GPU-hours. Source-test versus canonical diagonal differences remain explicitly recorded. Targeted recovered matrix predictions support the per-class checks below, while a full prediction archive is still required for all-cell paired uncertainty. Current smoke runs remain execution checks rather than publication reproductions. The exact rejected upload is also unverified against the archived source used here.
+
+The next prospective evaluation should fix configurations using source validation data only, then evaluate prespecified independent seeds on frozen test cohorts. Three from-scratch architectures, five sources, and three seeds require 45 source fits and 225 evaluation cells. No such sweep has been run in this revision. Further work includes training-subset redraws and size sensitivity, a controlled resampling comparison, waveform decontamination, an extended endpoint track with missing-label masks, and a pretrained baseline with audited exposure. These are unresolved experiments, not completed robustness claims.
+
+\section{Limitations and Responsible Data Use}
+Five selected endpoints cover a limited portion of ECG interpretation. Proxy normal labels, omitted diagnoses, coannotations, and endpoint-selected cohorts constrain clinical interpretation. Annotation equivalence has not been established by new clinical adjudication. CPSC2018 and Georgia metadata cannot establish patient independence. Cross-dataset and near-duplicate waveform checks remain incomplete. Single saved fits cannot quantify training-seed variability or support confident close model rankings. Historical aggregate tables do not recover prediction-level intervals, and subset, resampling, or broader-label robustness remains untested.
+
+The study uses retrospective public-source datasets under their individual access requirements. Public availability does not waive source licensing, credentialing, or redistribution terms. Privacy and consent governance are inherited from the source releases; this revision reports no new patient recruitment, consent collection, or independent ethics approval. Credentialed clinical metadata and any prediction releases must follow applicable source conditions. The code license does not relicense datasets, pretrained weights, or the published paper. These evaluations do not establish clinical safety, fairness, useful decision thresholds, or readiness for diagnosis or treatment.
+
+\section{Conclusion}
+The saved benchmark results support inspecting transfer direction, endpoint definitions, and pretraining exposure together. They show a reproducible arithmetic distinction between all-record five-label scores and matched endpoint sensitivity, including a 35.1\% from-scratch pooled gap reduction under the selected binary rule. The task change does not establish a causal fraction of shift removed, and the observed architecture order awaits repeated training. Shift-indicator auditing identifies effects the present design cannot separate. The benchmark is most useful as an explicit, extensible evaluation protocol whose remaining evidence gaps are reported alongside its point estimates.
+
+\begin{thebibliography}{10}
+\bibitem{wagner2020} P. Wagner et al., ``PTB-XL, a large publicly available electrocardiography dataset,'' \textit{Scientific Data}, vol. 7, p. 154, 2020.
+\bibitem{alday2020} E. A. Perez Alday et al., ``Classification of 12-lead ECGs: the PhysioNet/Computing in Cardiology Challenge 2020,'' \textit{Physiological Measurement}, vol. 41, p. 124003, 2020.
+\bibitem{gow2023} B. Gow et al., ``MIMIC-IV-ECG: Diagnostic Electrocardiogram Matched Subset (version 1.0),'' PhysioNet, 2023. \url{https://doi.org/10.13026/4nqg-sb35}.
+\bibitem{code15} A. H. Ribeiro et al., ``CODE-15\%: a large scale annotated dataset of 12-lead ECGs,'' Zenodo, 2021. \url{https://doi.org/10.5281/zenodo.4916206}.
+\bibitem{mckeen2025} K. McKeen et al., ``ECG-FM: an open electrocardiogram foundation model,'' \textit{JAMIA Open}, vol. 8, no. 5, ooaf122, 2025.
+\bibitem{reyna2021} M. A. Reyna et al., ``Will two do? Varying dimensions in electrocardiography: the PhysioNet/Computing in Cardiology Challenge 2021,'' \textit{Computing in Cardiology}, pp. 1--4, 2021.
+\bibitem{wantlin2023} K. Wantlin et al., ``BenchMD: A benchmark for unified learning on medical images and sensors,'' arXiv:2304.08486, 2023.
+\bibitem{mobin2025} M. K. Mobin et al., ``Cardioformer: Advancing AI in ECG analysis with multi-granularity patching and ResNet,'' arXiv:2505.05538, 2025.
+\end{thebibliography}
+\end{document}

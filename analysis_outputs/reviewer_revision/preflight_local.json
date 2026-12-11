@@ -1,0 +1,958 @@
+{
+  "blockers": [
+    "ptbxl: paths_incomplete",
+    "cpsc2018: paths_incomplete",
+    "georgia: paths_incomplete",
+    "code_ii: paths_incomplete",
+    "Unresolved declaration: original_run_provenance_resolved",
+    "Unresolved declaration: source_validation_tuning_policy_frozen",
+    "Unresolved declaration: duplicate_audit_reviewed",
+    "Unresolved declaration: waveform_quality_and_hdf5_membership_verified",
+    "Unresolved declaration: compute_budget_measured",
+    "Plan status is DRAFT_TRAINING_DEFERRED",
+    "Training environment dependency missing: h5py",
+    "Training environment dependency missing: wfdb"
+  ],
+  "cohorts": {
+    "code_ii": {
+      "manifest": "/Users/tanush_appapogu/ecg-modeling-benchmark /data/week2/code_ii_week2.csv",
+      "missing_or_invalid_path_records": 50000,
+      "record_count": 50000,
+      "scope": "Existence/header-reference checks only; no waveform decoding or HDF5 exam-ID checks.",
+      "sha256": "29a94b779546915ceabaa4771184c9cc69eef324093db35613eae1bafeb916a9",
+      "signal_root": "/Users/tanush_appapogu/ecg-modeling-benchmark /data/raw/code15",
+      "split_counts": {
+        "test": 5000,
+        "train": 40000,
+        "validation": 5000
+      },
+      "status": "paths_incomplete",
+      "storage_counts": {
+        "hdf5": 50000
+      },
+      "waveform_path_status_counts": {
+        "missing_hdf5_container": 50000
+      }
+    },
+    "cpsc2018": {
+      "manifest": "/Users/tanush_appapogu/ecg-modeling-benchmark /data/week2/cpsc2018_week2.csv",
+      "missing_or_invalid_path_records": 6877,
+      "record_count": 6877,
+      "scope": "Existence/header-reference checks only; no waveform decoding or HDF5 exam-ID checks.",
+      "sha256": "b6b6ddf9ec4f08205bfd967e03bfb3ca03c719ccb05ebcc1b9e274bb78ce2922",
+      "signal_root": "/Users/tanush_appapogu/ecg-modeling-benchmark /data/raw/cpsc2018",
+      "split_counts": {
+        "test": 688,
+        "train": 5501,
+        "validation": 688
+      },
+      "status": "paths_incomplete",
+      "storage_counts": {
+        "npy": 6877
+      },
+      "waveform_path_status_counts": {
+        "missing_array_file": 6877
+      }
+    },
+    "georgia": {
+      "manifest": "/Users/tanush_appapogu/ecg-modeling-benchmark /data/week2/georgia_week2.csv",
+      "missing_or_invalid_path_records": 10344,
+      "record_count": 10344,
+      "scope": "Existence/header-reference checks only; no waveform decoding or HDF5 exam-ID checks.",
+      "sha256": "af8e002508204bd7e5802c5552c1ef9953f892138b4daa8e791e2791ccab56cb",
+      "signal_root": "/Users/tanush_appapogu/ecg-modeling-benchmark /data/raw/georgia",
+      "split_counts": {
+        "test": 1034,
+        "train": 8275,
+        "validation": 1035
+      },
+      "status": "paths_incomplete",
+      "storage_counts": {
+        "npy": 10344
+      },
+      "waveform_path_status_counts": {
+        "missing_array_file": 10344
+      }
+    },
+    "mimic_iv": {
+      "manifest": "/Users/tanush_appapogu/ecg-modeling-benchmark /data/week2/mimic_iv_week2.csv",
+      "missing_or_invalid_path_records": 0,
+      "record_count": 50000,
+      "scope": "Existence/header-reference checks only; no waveform decoding or HDF5 exam-ID checks.",
+      "sha256": "79bd5ccaaeae8d6f147ffb89e61b3ccabe805f2db914b690818aee70b989ebfe",
+      "signal_root": "/Users/tanush_appapogu/ecg-modeling-benchmark /data/raw/mimic_50k",
+      "split_counts": {
+        "test": 5000,
+        "train": 40000,
+        "validation": 5000
+      },
+      "status": "paths_present_quality_unverified",
+      "storage_counts": {
+        "wfdb": 50000
+      },
+      "waveform_path_status_counts": {
+        "wfdb_paths_present_quality_unverified": 50000
+      }
+    },
+    "ptbxl": {
+      "manifest": "/Users/tanush_appapogu/ecg-modeling-benchmark /data/week2/ptbxl_week2.csv",
+      "missing_or_invalid_path_records": 21799,
+      "record_count": 21799,
+      "scope": "Existence/header-reference checks only; no waveform decoding or HDF5 exam-ID checks.",
+      "sha256": "54342e6a2e697706958fef09668e2c72a34f294b91790b3c685fdc5d8cad2727",
+      "signal_root": "/Users/tanush_appapogu/ecg-modeling-benchmark /data/raw/ptbxl",
+      "split_counts": {
+        "test": 2198,
+        "train": 17418,
+        "validation": 2183
+      },
+      "status": "paths_incomplete",
+      "storage_counts": {
+        "npy": 21799
+      },
+      "waveform_path_status_counts": {
+        "missing_array_file": 21799
+      }
+    }
+  },
+  "environment": {
+    "note": "Package presence is not GPU availability or a validated training environment.",
+    "packages": {
+      "h5py": "not_installed",
+      "numpy": "2.4.6",
+      "pandas": "3.0.3",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.17.1",
+      "torch": "2.12.0",
+      "wfdb": "not_installed"
+    },
+    "platform": "macOS-26.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6"
+  },
+  "evaluation_cell_count": 225,
+  "git_commit": "520454fdbf77beb653224945bd8a13a988b5959a",
+  "hyperparameter_configs": {
+    "inception_time": {
+      "declared_status": "PROPOSED_FROM_RECOVERED_RUNS_NOT_LAUNCH_READY",
+      "path": "/Users/tanush_appapogu/ecg-modeling-benchmark /configs/revision/inception_time.json",
+      "sha256": "682dc6cc5d06213d69b6418bc80ef260bd5190e4e548da526fa628183c3133bb"
+    },
+    "resnet1d": {
+      "declared_status": "PROPOSED_FROM_RECOVERED_RUNS_NOT_LAUNCH_READY",
+      "path": "/Users/tanush_appapogu/ecg-modeling-benchmark /configs/revision/resnet1d.json",
+      "sha256": "8f4851f25b649b2ee22c18f6f201a75c419d0f09600a29a4f402b80918c8b9e3"
+    },
+    "transformer": {
+      "declared_status": "PROPOSED_FROM_RECOVERED_RUNS_NOT_LAUNCH_READY",
+      "path": "/Users/tanush_appapogu/ecg-modeling-benchmark /configs/revision/transformer.json",
+      "sha256": "9889dd6000d2013aef2c17f641710f02ab624f6c71fec03e4f7de587a03f4c01"
+    }
+  },
+  "limits": [
+    "No training, inference, downloads or signal-quality checks were executed.",
+    "No locally discovered run is automatically certified as the publication run.",
+    "Readiness declarations require supporting audit evidence; changing booleans is not a validation."
+  ],
+  "local_runs": [
+    {
+      "architecture": "not_recorded",
+      "best_checkpoint_present": true,
+      "classification": "smoke_not_benchmark",
+      "config_sha256": "c500d245ea70121d9938e97f8bc172c2b92c151bf02242efe0db76edb20829ed",
+      "dataset": "georgia",
+      "directory": "/Users/tanush_appapogu/ecg-modeling-benchmark /data/week2/runs/georgia_smoke",
+      "recorded_status": "SMOKE_PASS",
+      "seed": 42,
+      "test_predictions_present": true
+    },
+    {
+      "architecture": "not_recorded",
+      "best_checkpoint_present": true,
+      "classification": "smoke_not_benchmark",
+      "config_sha256": "e27337457db75ee85404270b4ac9a80942b717e119492b6fbed9b1cb46aef288",
+      "dataset": "georgia",
+      "directory": "/Users/tanush_appapogu/ecg-modeling-benchmark /data/week2/runs/georgia_smoke_batch4",
+      "recorded_status": "SMOKE_PASS",
+      "seed": 42,
+      "test_predictions_present": true
+    }
+  ],
+  "plan_sha256": "77cc2cc72eb6409f6706641fb51f981e64edd78ff15e8524006e7d15d6f09171",
+  "planned_runs": [
+    {
+      "architecture": "resnet1d",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/resnet1d.json",
+      "manifest": "data/week2/ptbxl_week2.csv",
+      "output_directory": "output/reviewer_revision/training/resnet1d/seed_17/ptbxl",
+      "seed": 17,
+      "signal_root": "data/raw/ptbxl",
+      "source_dataset": "ptbxl",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "resnet1d",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/resnet1d.json",
+      "manifest": "data/week2/ptbxl_week2.csv",
+      "output_directory": "output/reviewer_revision/training/resnet1d/seed_42/ptbxl",
+      "seed": 42,
+      "signal_root": "data/raw/ptbxl",
+      "source_dataset": "ptbxl",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "resnet1d",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/resnet1d.json",
+      "manifest": "data/week2/ptbxl_week2.csv",
+      "output_directory": "output/reviewer_revision/training/resnet1d/seed_2026/ptbxl",
+      "seed": 2026,
+      "signal_root": "data/raw/ptbxl",
+      "source_dataset": "ptbxl",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "resnet1d",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/resnet1d.json",
+      "manifest": "data/week2/cpsc2018_week2.csv",
+      "output_directory": "output/reviewer_revision/training/resnet1d/seed_17/cpsc2018",
+      "seed": 17,
+      "signal_root": "data/raw/cpsc2018",
+      "source_dataset": "cpsc2018",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "resnet1d",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/resnet1d.json",
+      "manifest": "data/week2/cpsc2018_week2.csv",
+      "output_directory": "output/reviewer_revision/training/resnet1d/seed_42/cpsc2018",
+      "seed": 42,
+      "signal_root": "data/raw/cpsc2018",
+      "source_dataset": "cpsc2018",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "resnet1d",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/resnet1d.json",
+      "manifest": "data/week2/cpsc2018_week2.csv",
+      "output_directory": "output/reviewer_revision/training/resnet1d/seed_2026/cpsc2018",
+      "seed": 2026,
+      "signal_root": "data/raw/cpsc2018",
+      "source_dataset": "cpsc2018",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "resnet1d",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/resnet1d.json",
+      "manifest": "data/week2/georgia_week2.csv",
+      "output_directory": "output/reviewer_revision/training/resnet1d/seed_17/georgia",
+      "seed": 17,
+      "signal_root": "data/raw/georgia",
+      "source_dataset": "georgia",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "resnet1d",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/resnet1d.json",
+      "manifest": "data/week2/georgia_week2.csv",
+      "output_directory": "output/reviewer_revision/training/resnet1d/seed_42/georgia",
+      "seed": 42,
+      "signal_root": "data/raw/georgia",
+      "source_dataset": "georgia",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "resnet1d",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/resnet1d.json",
+      "manifest": "data/week2/georgia_week2.csv",
+      "output_directory": "output/reviewer_revision/training/resnet1d/seed_2026/georgia",
+      "seed": 2026,
+      "signal_root": "data/raw/georgia",
+      "source_dataset": "georgia",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "resnet1d",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/resnet1d.json",
+      "manifest": "data/week2/mimic_iv_week2.csv",
+      "output_directory": "output/reviewer_revision/training/resnet1d/seed_17/mimic_iv",
+      "seed": 17,
+      "signal_root": "data/raw/mimic_50k",
+      "source_dataset": "mimic_iv",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "resnet1d",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/resnet1d.json",
+      "manifest": "data/week2/mimic_iv_week2.csv",
+      "output_directory": "output/reviewer_revision/training/resnet1d/seed_42/mimic_iv",
+      "seed": 42,
+      "signal_root": "data/raw/mimic_50k",
+      "source_dataset": "mimic_iv",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "resnet1d",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/resnet1d.json",
+      "manifest": "data/week2/mimic_iv_week2.csv",
+      "output_directory": "output/reviewer_revision/training/resnet1d/seed_2026/mimic_iv",
+      "seed": 2026,
+      "signal_root": "data/raw/mimic_50k",
+      "source_dataset": "mimic_iv",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "resnet1d",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/resnet1d.json",
+      "manifest": "data/week2/code_ii_week2.csv",
+      "output_directory": "output/reviewer_revision/training/resnet1d/seed_17/code_ii",
+      "seed": 17,
+      "signal_root": "data/raw/code15",
+      "source_dataset": "code_ii",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "resnet1d",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/resnet1d.json",
+      "manifest": "data/week2/code_ii_week2.csv",
+      "output_directory": "output/reviewer_revision/training/resnet1d/seed_42/code_ii",
+      "seed": 42,
+      "signal_root": "data/raw/code15",
+      "source_dataset": "code_ii",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "resnet1d",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/resnet1d.json",
+      "manifest": "data/week2/code_ii_week2.csv",
+      "output_directory": "output/reviewer_revision/training/resnet1d/seed_2026/code_ii",
+      "seed": 2026,
+      "signal_root": "data/raw/code15",
+      "source_dataset": "code_ii",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "inception_time",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/inception_time.json",
+      "manifest": "data/week2/ptbxl_week2.csv",
+      "output_directory": "output/reviewer_revision/training/inception_time/seed_17/ptbxl",
+      "seed": 17,
+      "signal_root": "data/raw/ptbxl",
+      "source_dataset": "ptbxl",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "inception_time",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/inception_time.json",
+      "manifest": "data/week2/ptbxl_week2.csv",
+      "output_directory": "output/reviewer_revision/training/inception_time/seed_42/ptbxl",
+      "seed": 42,
+      "signal_root": "data/raw/ptbxl",
+      "source_dataset": "ptbxl",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "inception_time",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/inception_time.json",
+      "manifest": "data/week2/ptbxl_week2.csv",
+      "output_directory": "output/reviewer_revision/training/inception_time/seed_2026/ptbxl",
+      "seed": 2026,
+      "signal_root": "data/raw/ptbxl",
+      "source_dataset": "ptbxl",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "inception_time",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/inception_time.json",
+      "manifest": "data/week2/cpsc2018_week2.csv",
+      "output_directory": "output/reviewer_revision/training/inception_time/seed_17/cpsc2018",
+      "seed": 17,
+      "signal_root": "data/raw/cpsc2018",
+      "source_dataset": "cpsc2018",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "inception_time",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/inception_time.json",
+      "manifest": "data/week2/cpsc2018_week2.csv",
+      "output_directory": "output/reviewer_revision/training/inception_time/seed_42/cpsc2018",
+      "seed": 42,
+      "signal_root": "data/raw/cpsc2018",
+      "source_dataset": "cpsc2018",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "inception_time",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/inception_time.json",
+      "manifest": "data/week2/cpsc2018_week2.csv",
+      "output_directory": "output/reviewer_revision/training/inception_time/seed_2026/cpsc2018",
+      "seed": 2026,
+      "signal_root": "data/raw/cpsc2018",
+      "source_dataset": "cpsc2018",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "inception_time",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/inception_time.json",
+      "manifest": "data/week2/georgia_week2.csv",
+      "output_directory": "output/reviewer_revision/training/inception_time/seed_17/georgia",
+      "seed": 17,
+      "signal_root": "data/raw/georgia",
+      "source_dataset": "georgia",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "inception_time",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/inception_time.json",
+      "manifest": "data/week2/georgia_week2.csv",
+      "output_directory": "output/reviewer_revision/training/inception_time/seed_42/georgia",
+      "seed": 42,
+      "signal_root": "data/raw/georgia",
+      "source_dataset": "georgia",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "inception_time",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/inception_time.json",
+      "manifest": "data/week2/georgia_week2.csv",
+      "output_directory": "output/reviewer_revision/training/inception_time/seed_2026/georgia",
+      "seed": 2026,
+      "signal_root": "data/raw/georgia",
+      "source_dataset": "georgia",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "inception_time",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/inception_time.json",
+      "manifest": "data/week2/mimic_iv_week2.csv",
+      "output_directory": "output/reviewer_revision/training/inception_time/seed_17/mimic_iv",
+      "seed": 17,
+      "signal_root": "data/raw/mimic_50k",
+      "source_dataset": "mimic_iv",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "inception_time",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/inception_time.json",
+      "manifest": "data/week2/mimic_iv_week2.csv",
+      "output_directory": "output/reviewer_revision/training/inception_time/seed_42/mimic_iv",
+      "seed": 42,
+      "signal_root": "data/raw/mimic_50k",
+      "source_dataset": "mimic_iv",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "inception_time",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/inception_time.json",
+      "manifest": "data/week2/mimic_iv_week2.csv",
+      "output_directory": "output/reviewer_revision/training/inception_time/seed_2026/mimic_iv",
+      "seed": 2026,
+      "signal_root": "data/raw/mimic_50k",
+      "source_dataset": "mimic_iv",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "inception_time",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/inception_time.json",
+      "manifest": "data/week2/code_ii_week2.csv",
+      "output_directory": "output/reviewer_revision/training/inception_time/seed_17/code_ii",
+      "seed": 17,
+      "signal_root": "data/raw/code15",
+      "source_dataset": "code_ii",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "inception_time",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/inception_time.json",
+      "manifest": "data/week2/code_ii_week2.csv",
+      "output_directory": "output/reviewer_revision/training/inception_time/seed_42/code_ii",
+      "seed": 42,
+      "signal_root": "data/raw/code15",
+      "source_dataset": "code_ii",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "inception_time",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/inception_time.json",
+      "manifest": "data/week2/code_ii_week2.csv",
+      "output_directory": "output/reviewer_revision/training/inception_time/seed_2026/code_ii",
+      "seed": 2026,
+      "signal_root": "data/raw/code15",
+      "source_dataset": "code_ii",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "transformer",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/transformer.json",
+      "manifest": "data/week2/ptbxl_week2.csv",
+      "output_directory": "output/reviewer_revision/training/transformer/seed_17/ptbxl",
+      "seed": 17,
+      "signal_root": "data/raw/ptbxl",
+      "source_dataset": "ptbxl",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "transformer",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/transformer.json",
+      "manifest": "data/week2/ptbxl_week2.csv",
+      "output_directory": "output/reviewer_revision/training/transformer/seed_42/ptbxl",
+      "seed": 42,
+      "signal_root": "data/raw/ptbxl",
+      "source_dataset": "ptbxl",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "transformer",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/transformer.json",
+      "manifest": "data/week2/ptbxl_week2.csv",
+      "output_directory": "output/reviewer_revision/training/transformer/seed_2026/ptbxl",
+      "seed": 2026,
+      "signal_root": "data/raw/ptbxl",
+      "source_dataset": "ptbxl",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "transformer",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/transformer.json",
+      "manifest": "data/week2/cpsc2018_week2.csv",
+      "output_directory": "output/reviewer_revision/training/transformer/seed_17/cpsc2018",
+      "seed": 17,
+      "signal_root": "data/raw/cpsc2018",
+      "source_dataset": "cpsc2018",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "transformer",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/transformer.json",
+      "manifest": "data/week2/cpsc2018_week2.csv",
+      "output_directory": "output/reviewer_revision/training/transformer/seed_42/cpsc2018",
+      "seed": 42,
+      "signal_root": "data/raw/cpsc2018",
+      "source_dataset": "cpsc2018",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "transformer",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/transformer.json",
+      "manifest": "data/week2/cpsc2018_week2.csv",
+      "output_directory": "output/reviewer_revision/training/transformer/seed_2026/cpsc2018",
+      "seed": 2026,
+      "signal_root": "data/raw/cpsc2018",
+      "source_dataset": "cpsc2018",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "transformer",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/transformer.json",
+      "manifest": "data/week2/georgia_week2.csv",
+      "output_directory": "output/reviewer_revision/training/transformer/seed_17/georgia",
+      "seed": 17,
+      "signal_root": "data/raw/georgia",
+      "source_dataset": "georgia",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "transformer",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/transformer.json",
+      "manifest": "data/week2/georgia_week2.csv",
+      "output_directory": "output/reviewer_revision/training/transformer/seed_42/georgia",
+      "seed": 42,
+      "signal_root": "data/raw/georgia",
+      "source_dataset": "georgia",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "transformer",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/transformer.json",
+      "manifest": "data/week2/georgia_week2.csv",
+      "output_directory": "output/reviewer_revision/training/transformer/seed_2026/georgia",
+      "seed": 2026,
+      "signal_root": "data/raw/georgia",
+      "source_dataset": "georgia",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "transformer",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/transformer.json",
+      "manifest": "data/week2/mimic_iv_week2.csv",
+      "output_directory": "output/reviewer_revision/training/transformer/seed_17/mimic_iv",
+      "seed": 17,
+      "signal_root": "data/raw/mimic_50k",
+      "source_dataset": "mimic_iv",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "transformer",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/transformer.json",
+      "manifest": "data/week2/mimic_iv_week2.csv",
+      "output_directory": "output/reviewer_revision/training/transformer/seed_42/mimic_iv",
+      "seed": 42,
+      "signal_root": "data/raw/mimic_50k",
+      "source_dataset": "mimic_iv",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "transformer",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/transformer.json",
+      "manifest": "data/week2/mimic_iv_week2.csv",
+      "output_directory": "output/reviewer_revision/training/transformer/seed_2026/mimic_iv",
+      "seed": 2026,
+      "signal_root": "data/raw/mimic_50k",
+      "source_dataset": "mimic_iv",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "transformer",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/transformer.json",
+      "manifest": "data/week2/code_ii_week2.csv",
+      "output_directory": "output/reviewer_revision/training/transformer/seed_17/code_ii",
+      "seed": 17,
+      "signal_root": "data/raw/code15",
+      "source_dataset": "code_ii",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "transformer",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/transformer.json",
+      "manifest": "data/week2/code_ii_week2.csv",
+      "output_directory": "output/reviewer_revision/training/transformer/seed_42/code_ii",
+      "seed": 42,
+      "signal_root": "data/raw/code15",
+      "source_dataset": "code_ii",
+      "status": "PLANNED_NOT_RUN"
+    },
+    {
+      "architecture": "transformer",
+      "evaluation_targets": [
+        "ptbxl",
+        "cpsc2018",
+        "georgia",
+        "mimic_iv",
+        "code_ii"
+      ],
+      "hyperparameter_config": "configs/revision/transformer.json",
+      "manifest": "data/week2/code_ii_week2.csv",
+      "output_directory": "output/reviewer_revision/training/transformer/seed_2026/code_ii",
+      "seed": 2026,
+      "signal_root": "data/raw/code15",
+      "source_dataset": "code_ii",
+      "status": "PLANNED_NOT_RUN"
+    }
+  ],
+  "schema_version": 1,
+  "source_fit_count": 45,
+  "source_sha256": {
+    "src/data/signal_contract.py": "671e241da6b4293ad3e27c922ec025d1031b062c7683443fbee6b767de24f53b",
+    "src/data/week2_manifest.py": "d7dc6c7b2f257a4a647904facdf069d772914acc26569ae491160561fcad2f71",
+    "src/training/baseline_pipeline.py": "dd5b68b98355292f8edf614e1173d0c704347bad003ea706a5d53fd65bc6ccad",
+    "src/training/ecg_fm_pipeline.py": "5b959820a1fd5ef756bcf910954934e838f9913716f8f4c63ef53dfc66d46bd1"
+  },
+  "status": "BLOCKED",
+  "training_executed": false
+}

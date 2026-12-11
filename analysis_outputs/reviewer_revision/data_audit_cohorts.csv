@@ -1,0 +1,16 @@
+dataset,split,record_count,subject_identifier_count,subject_identifier_kind,patient_independence_established_by_metadata
+ptbxl,train,17418,15023,patient_identifier,True
+ptbxl,validation,2183,1942,patient_identifier,True
+ptbxl,test,2198,1904,patient_identifier,True
+cpsc2018,train,5501,5501,record_surrogate,False
+cpsc2018,validation,688,688,record_surrogate,False
+cpsc2018,test,688,688,record_surrogate,False
+georgia,train,8275,8275,record_surrogate,False
+georgia,validation,1035,1035,record_surrogate,False
+georgia,test,1034,1034,record_surrogate,False
+mimic_iv,train,40000,17459,patient_identifier,True
+mimic_iv,validation,5000,2249,patient_identifier,True
+mimic_iv,test,5000,2327,patient_identifier,True
+code_ii,train,40000,36758,patient_identifier,True
+code_ii,validation,5000,4872,patient_identifier,True
+code_ii,test,5000,4867,patient_identifier,True

@@ -1,0 +1,101 @@
+{
+  "status": "PASS_METADATA_ONLY",
+  "datasets": [
+    {
+      "dataset": "ptbxl",
+      "status": "PASS_METADATA_ONLY",
+      "record_count": 21799,
+      "duplicate_record_count": 0,
+      "record_ids_across_splits": 0,
+      "subject_ids_across_splits": 0,
+      "signal_paths_across_splits": 0,
+      "subject_identifier_kind": "patient_identifier",
+      "mapping_versions": [
+        "ptbxl-scp-five-label-v1"
+      ],
+      "split_versions": [
+        "ptbxl-official-strat-folds-1to8-9-10"
+      ],
+      "manifest_name": "ptbxl_week2.csv",
+      "manifest_sha256": "54342e6a2e697706958fef09668e2c72a34f294b91790b3c685fdc5d8cad2727"
+    },
+    {
+      "dataset": "cpsc2018",
+      "status": "PASS_METADATA_ONLY",
+      "record_count": 6877,
+      "duplicate_record_count": 0,
+      "record_ids_across_splits": 0,
+      "subject_ids_across_splits": 0,
+      "signal_paths_across_splits": 0,
+      "subject_identifier_kind": "record_surrogate",
+      "mapping_versions": [
+        "physionet-challenge-2020-v1"
+      ],
+      "split_versions": [
+        "record-level-multilabel-80-10-10-seed42"
+      ],
+      "manifest_name": "cpsc2018_week2.csv",
+      "manifest_sha256": "b6b6ddf9ec4f08205bfd967e03bfb3ca03c719ccb05ebcc1b9e274bb78ce2922"
+    },
+    {
+      "dataset": "georgia",
+      "status": "PASS_METADATA_ONLY",
+      "record_count": 10344,
+      "duplicate_record_count": 0,
+      "record_ids_across_splits": 0,
+      "subject_ids_across_splits": 0,
+      "signal_paths_across_splits": 0,
+      "subject_identifier_kind": "record_surrogate",
+      "mapping_versions": [
+        "physionet-challenge-2020-v1"
+      ],
+      "split_versions": [
+        "record-level-multilabel-80-10-10-seed42"
+      ],
+      "manifest_name": "georgia_week2.csv",
+      "manifest_sha256": "af8e002508204bd7e5802c5552c1ef9953f892138b4daa8e791e2791ccab56cb"
+    },
+    {
+      "dataset": "mimic_iv",
+      "status": "PASS_METADATA_ONLY",
+      "record_count": 50000,
+      "duplicate_record_count": 0,
+      "record_ids_across_splits": 0,
+      "subject_ids_across_splits": 0,
+      "signal_paths_across_splits": 0,
+      "subject_identifier_kind": "patient_identifier",
+      "mapping_versions": [
+        "ecg-fm-machine-report-v1"
+      ],
+      "split_versions": [
+        "mimic-50k-v3-patient-aware-80-10-10-seed42"
+      ],
+      "manifest_name": "mimic_iv_week2.csv",
+      "manifest_sha256": "79bd5ccaaeae8d6f147ffb89e61b3ccabe805f2db914b690818aee70b989ebfe"
+    },
+    {
+      "dataset": "code_ii",
+      "status": "PASS_METADATA_ONLY",
+      "record_count": 50000,
+      "duplicate_record_count": 0,
+      "record_ids_across_splits": 0,
+      "subject_ids_across_splits": 0,
+      "signal_paths_across_splits": 0,
+      "subject_identifier_kind": "patient_identifier",
+      "mapping_versions": [
+        "code15-five-label-normal-af-1davb-lbbb-rbbb-v1"
+      ],
+      "split_versions": [
+        "code15-patient-aware-multilabel-80-10-10-seed42"
+      ],
+      "manifest_name": "code_ii_week2.csv",
+      "manifest_sha256": "29a94b779546915ceabaa4771184c9cc69eef324093db35613eae1bafeb916a9"
+    }
+  ],
+  "limitations": [
+    "Surrogate subject identifiers for CPSC2018 and Georgia do not establish patient independence.",
+    "No waveform duplicate, cross-dataset identity, raw-signal availability or clinical label-equivalence audit was performed.",
+    "Binary positive means any of four benchmark abnormalities; all-zero records are excluded and normal/abnormal coannotations are counted as positive.",
+    "No AUROC/AP confidence intervals can be inferred from label counts alone."
+  ]
+}

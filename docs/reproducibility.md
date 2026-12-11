@@ -6,6 +6,33 @@ The first works from a clone. The other two need external artifacts. Keep your
 outputs separate from the committed reference tables until you have compared
 them.
 
+## Reviewer revision: inspect readiness without training
+
+The reviewer revision has a separate [training handoff](training_handoff.md)
+and a prospective [three-seed design](../configs/revision/seed_sweep.json).
+The design includes candidate configurations derived from recovered source-run
+metadata; it remains blocked until canonical result lineage, omitted settings,
+data QC and the validation-only tuning policy are settled. Neither old CLI defaults nor a
+successful smoke run establishes the original publication settings.
+
+Run the standard-library preflight without importing a training pipeline:
+
+```bash
+python scripts/revision_preflight.py
+```
+
+This hashes manifests and relevant source files, checks signal paths and WFDB
+header references, inventories local run metadata, and writes a planned schedule.
+It does not train, infer, download, decode signals or inspect HDF5 exam membership.
+Use `--signal-root DATASET=PATH` for each local root override and
+`--manifest-root PATH` for separately adapted manifests. Add `--fail-on-blocked`
+when a nonzero exit status should flag unresolved readiness requirements.
+
+The planned sweep contains 45 source fits and 225 evaluations for three
+architectures, five sources and three seeds. Training remains deferred. The
+examples later in this guide describe executable workflows; they are not a
+record of newly executed revision runs.
+
 ## Install and record your environment
 
 Follow the root README's virtual-environment setup, then install:
@@ -113,8 +140,13 @@ python -m src.training.ecg_fm_pipeline \
   --device cuda --seed 42 --freeze-feature-extractor --resume
 ```
 
-The convolutional feature extractor is frozen; the context encoder and
-classification head are fine-tuned. Five-second windows are combined into a
+With `--freeze-feature-extractor`, the current implementation freezes the
+convolutional feature extractor and fine-tunes the context encoder and
+classification head. Recovered original source-run parameter policies also
+record 399,872 frozen convolutional parameters and 89,977,989 trained context/head
+parameters. A fully frozen backbone with only an adapter is not the policy
+recorded by those runs. Exact canonical-matrix/checkpoint lineage remains under audit.
+Five-second windows are combined into a
 recording-level prediction by averaging logits. See
 [src/models/ecg_fm.py](../src/models/ecg_fm.py) and
 [configs/ecg_fm/run_defaults.json](../configs/ecg_fm/run_defaults.json).
@@ -162,6 +194,10 @@ python -m src.evaluation.week3_analysis \
   --matrix ecg_fm=data/week3/results/ecg_fm/ecg_fm_five_label_matrix_long.csv \
   --shift-table results/shift_metadata/shift_vectors.csv \
   --output-dir output/pooled_analysis \
+  --patient-manifest ptbxl=data/week2/ptbxl_week2.csv \
+  --patient-manifest mimic_iv=data/week2/mimic_iv_week2.csv \
+  --patient-manifest code_ii=data/week2/code_ii_week2.csv \
+  --allow-record-bootstrap \
   --bootstrap-replicates 1000 --seed 42
 ```
 
@@ -169,7 +205,14 @@ The analysis reads prediction directories next to the matrix files for
 prediction-level bootstrap intervals. Preserve that layout. Missing prediction
 artifacts cannot be reconstructed from a mean AUROC table. Check the output
 summary and bootstrap outputs separately; a table-level analysis can run even
-when predictions are unavailable.
+when predictions are unavailable by selecting `--bootstrap-replicates 0`.
+The manifest arguments use genuine patient identifiers for PTB-XL, MIMIC and
+CODE, after verifying that the original prediction cohorts match those
+manifests. `--allow-record-bootstrap` explicitly selects recording-level
+fallback for CPSC2018 and Georgia; their surrogate IDs cannot establish patient
+independence. Report that unresolved dependence alongside those intervals.
+See [uncertainty methods](uncertainty.md) for invalid-draw handling and the
+difference between fixed-model test-cohort intervals and training variability.
 
 For the prevalence/calibration audit, use the tree layout and command in the
 [analysis guide](../analysis_outputs/README.md). That audit expects architecture
@@ -180,6 +223,22 @@ existing predictions accordingly.
 The paper's endpoint rescoring uses
 `src.evaluation.posthoc_binary_from_predictions` or
 `src.evaluation.posthoc_mapping_sensitivity`. These transform saved five-label outputs without retraining.
+
+## Configuration and compute reporting
+
+For the revised experiment, save the selected per-architecture configuration
+and its hash before the repeated runs. Record the source-validation search
+space, number of trials, search seed, selection rule, and tuning compute;
+explicitly state when no search was performed. Keep external target tests out
+of hyperparameter selection. Record optimizer/loss, model size and trainable
+parameter policy, augmentation, signal/window contract, effective batch size,
+maximum epochs, patience and completed epochs.
+
+Log hardware model, accelerator memory, framework/CUDA versions, wall time,
+peak memory and total GPU-hours for the eventual runs. Package minimum versions
+in `pyproject.toml` describe supported installation requirements; they are not
+an exact lockfile for the historical experiment. Capture a resolved environment
+on the chosen training machine before launching the sweep.
 
 ## Common problems
 

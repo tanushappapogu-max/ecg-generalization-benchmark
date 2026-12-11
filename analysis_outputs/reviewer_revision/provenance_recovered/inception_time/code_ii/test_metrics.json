@@ -1,0 +1,15 @@
+{
+  "architecture": "inception_time",
+  "dataset": "code_ii",
+  "task": "five_label",
+  "test_record_count": 5000,
+  "test_macro_auroc": 0.9493424733373604,
+  "test_auroc_NSR": 0.8039190534949947,
+  "test_auroc_AFIB_AFL": 0.9724509358810922,
+  "test_auroc_IAVB": 0.9811160835367507,
+  "test_auroc_LBBB": 0.9952039501724206,
+  "test_auroc_RBBB": 0.9940223436015436,
+  "test_loss": 0.383400687277317,
+  "checkpoint_path": "/content/drive/MyDrive/LSTS ECG Generalization Benchmark \u2014 START HERE/03_RESULTS_AND_MODEL_OUTPUTS/MASTER_COLAB_RUNS/full/01_FIVE_CLASS_CHECKPOINTS/inception_time/code_ii/best_checkpoint.pt",
+  "status": "COMPLETE"
+}

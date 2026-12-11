@@ -20,7 +20,6 @@ from typing import Iterable, Sequence
 import numpy as np
 import pandas as pd
 from scipy.stats import kendalltau
-from sklearn.metrics import roc_auc_score
 
 try:
     from src.evaluation.composite_score import (
@@ -30,6 +29,7 @@ try:
         compute_composite_score,
     )
     from src.evaluation.common import parse_named_paths
+    from src.evaluation.prediction_uncertainty import attach_patients, bootstrap_metrics
 except ModuleNotFoundError:
     import sys
 
@@ -41,6 +41,7 @@ except ModuleNotFoundError:
         compute_composite_score,
     )
     from src.evaluation.common import parse_named_paths
+    from src.evaluation.prediction_uncertainty import attach_patients, bootstrap_metrics
 
 
 DEFAULT_LAMBDA_GRID = (0.5, 1.0, 2.0, 3.0)
@@ -262,46 +263,15 @@ def _bootstrap_metric(
     *,
     replicates: int,
     rng: np.random.Generator,
-) -> list[dict[str, float | int | str]]:
-    target_columns = sorted(column for column in predictions if column.startswith("target_"))
-    labels = [column.removeprefix("target_") for column in target_columns]
-    if not labels:
-        raise ValueError("Prediction CSV contains no target_* columns")
-    probability_columns = [f"probability_{label}" for label in labels]
-    missing = sorted(set(probability_columns) - set(predictions.columns))
-    if missing:
-        raise ValueError(f"Prediction CSV is missing columns: {missing}")
-    y_true = predictions[target_columns].to_numpy(dtype=int)
-    y_score = predictions[probability_columns].to_numpy(dtype=float)
-    n = len(predictions)
-    if n == 0:
-        raise ValueError("Prediction CSV is empty")
-    samples: dict[str, list[float]] = {label: [] for label in labels}
-    samples["macro"] = []
-    for _ in range(replicates):
-        index = rng.integers(0, n, size=n)
-        class_values: list[float] = []
-        for label_index, label in enumerate(labels):
-            truth = y_true[index, label_index]
-            if np.unique(truth).size < 2:
-                continue
-            value = float(roc_auc_score(truth, y_score[index, label_index]))
-            samples[label].append(value)
-            class_values.append(value)
-        if len(class_values) == len(labels):
-            samples["macro"].append(float(np.mean(class_values)))
-    rows: list[dict[str, float | int | str]] = []
-    for metric, values in samples.items():
-        array = np.asarray(values, dtype=float)
-        rows.append(
-            {
-                "metric": "macro_auroc" if metric == "macro" else f"auroc_{metric}",
-                "bootstrap_valid_replicates": len(array),
-                "ci_95_lower": float(np.quantile(array, 0.025)) if len(array) else math.nan,
-                "ci_95_upper": float(np.quantile(array, 0.975)) if len(array) else math.nan,
-            }
-        )
-    return rows
+    cluster_column: str | None = None,
+) -> list[dict[str, object]]:
+    """Fixed-model AUROC/AP intervals with an invariant macro endpoint set.
+
+    Direct callers retain explicit recording-level behavior when no cluster
+    column is supplied. The CLI requires a manifest or an explicit fallback.
+    """
+    return bootstrap_metrics(predictions, replicates=replicates, rng=rng,
+                             cluster_column=cluster_column)
 
 
 def bootstrap_all_cells(
@@ -309,33 +279,55 @@ def bootstrap_all_cells(
     *,
     replicates: int,
     seed: int,
+    patient_manifests: dict[str, Path] | None = None,
+    allow_record_bootstrap: bool = False,
 ) -> pd.DataFrame:
-    """Bootstrap every cell from the per-record predictions saved by evaluators."""
+    """Bootstrap fixed predictions, reusing target-cohort draws across fits.
 
+    Manifests must contain genuine patient IDs, established by the caller.
+    Recording-level surrogate IDs must not be passed as patient identifiers.
+    """
     if replicates <= 0:
         return pd.DataFrame()
-    rows: list[dict[str, float | int | str]] = []
-    for architecture_index, (architecture, matrix_path) in enumerate(sorted(matrix_paths.items())):
+    patient_manifests = patient_manifests or {}
+    rows: list[dict[str, object]] = []
+    cohorts: dict[str, pd.DataFrame] = {}
+    targets = sorted({str(target) for path in matrix_paths.values()
+                      for target in canonicalize_pair_columns(pd.read_csv(path))["target_dataset"]})
+    for architecture, matrix_path in sorted(matrix_paths.items()):
         matrix = canonicalize_pair_columns(pd.read_csv(matrix_path))
-        for cell_index, cell in matrix.reset_index(drop=True).iterrows():
+        for _, cell in matrix.reset_index(drop=True).iterrows():
             source = str(cell["source_dataset"])
             target = str(cell["target_dataset"])
             prediction_path = matrix_path.parent / "predictions" / f"{source}__to__{target}" / "test_predictions.csv"
             if not prediction_path.is_file():
                 raise FileNotFoundError(prediction_path)
-            rng = np.random.default_rng(seed + architecture_index * 10_000 + cell_index)
-            for result in _bootstrap_metric(
-                pd.read_csv(prediction_path), replicates=replicates, rng=rng
-            ):
-                rows.append(
-                    {
-                        "architecture": architecture,
-                        "source_dataset": source,
-                        "target_dataset": target,
-                        "bootstrap_requested_replicates": replicates,
-                        **result,
-                    }
-                )
+            predictions = pd.read_csv(prediction_path, dtype={"record_id": str, "subject_id": str})
+            if "record_id" not in predictions or predictions.record_id.isna().any() or predictions.record_id.duplicated().any():
+                raise ValueError(f"Unique record_id values required: {prediction_path}")
+            cluster_column = None
+            if target in patient_manifests:
+                manifest = pd.read_csv(patient_manifests[target], dtype={"record_id": str, "subject_id": str})
+                predictions = attach_patients(predictions, manifest)
+                cluster_column = "subject_id"
+            elif not allow_record_bootstrap:
+                raise ValueError(f"{target}: supply a verified patient manifest or --allow-record-bootstrap")
+            predictions = predictions.sort_values("record_id").reset_index(drop=True)
+            cohort_columns = ["record_id"] + sorted(c for c in predictions if c.startswith("target_"))
+            if cluster_column:
+                cohort_columns.append(cluster_column)
+            cohort = predictions[cohort_columns]
+            if target in cohorts and not cohorts[target].equals(cohort):
+                raise ValueError(f"Inconsistent prediction cohort, targets or patients for target {target}")
+            cohorts[target] = cohort
+            # Identical target cohorts get identical resampling draws regardless
+            # of architecture/source iteration order. These are per-cell CIs,
+            # not CIs for aggregate gaps or training-seed variation.
+            rng = np.random.default_rng(seed + targets.index(target))
+            for result in _bootstrap_metric(predictions, replicates=replicates, rng=rng,
+                                            cluster_column=cluster_column):
+                rows.append({"architecture": architecture, "source_dataset": source,
+                             "target_dataset": target, **result})
     return pd.DataFrame(rows)
 
 
@@ -418,6 +410,8 @@ def run_analysis(args: argparse.Namespace) -> dict[str, object]:
         matrix_paths,
         replicates=args.bootstrap_replicates,
         seed=args.seed,
+        patient_manifests=parse_named_paths(getattr(args, "patient_manifest", [])),
+        allow_record_bootstrap=getattr(args, "allow_record_bootstrap", False),
     )
     if len(bootstrap):
         bootstrap.to_csv(args.output_dir / "bootstrap_95ci_all_cells.csv", index=False)
@@ -429,6 +423,7 @@ def run_analysis(args: argparse.Namespace) -> dict[str, object]:
         "matrix_cells_per_architecture": expected_cells,
         "off_diagonal_cells_per_architecture": len(args.datasets) * (len(args.datasets) - 1),
         "bootstrap_replicates": args.bootstrap_replicates,
+        "bootstrap_scope": "per_cell_test_cohort_conditional_on_fixed_trained_models; not training variance or aggregate-gap intervals",
         "outputs": sorted(path.name for path in args.output_dir.glob("*.csv")),
         "attribution_warning": (
             "The shift attribution profile is a descriptive proposal-weight allocation, not a causal estimate."
@@ -457,6 +452,10 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--lambda-grid", nargs="+", type=float, default=list(DEFAULT_LAMBDA_GRID))
     parser.add_argument("--bootstrap-replicates", type=int, default=1000)
+    parser.add_argument("--patient-manifest", action="append", default=[], metavar="DATASET=CSV",
+                        help="Verified genuine patient IDs; never recording-level surrogate IDs")
+    parser.add_argument("--allow-record-bootstrap", action="store_true",
+                        help="Explicit fallback where genuine patient IDs are unavailable")
     parser.add_argument("--seed", type=int, default=42)
     return parser
 

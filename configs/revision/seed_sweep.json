@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "status": "DRAFT_TRAINING_DEFERRED",
+  "task": "five_label",
+  "architectures": [
+    "resnet1d",
+    "inception_time",
+    "transformer"
+  ],
+  "training_seeds": [
+    17,
+    42,
+    2026
+  ],
+  "datasets": [
+    "ptbxl",
+    "cpsc2018",
+    "georgia",
+    "mimic_iv",
+    "code_ii"
+  ],
+  "manifest_root": "data/week2",
+  "signal_roots": {
+    "ptbxl": "data/raw/ptbxl",
+    "cpsc2018": "data/raw/cpsc2018",
+    "georgia": "data/raw/georgia",
+    "mimic_iv": "data/raw/mimic_iv",
+    "code_ii": "data/raw/code15"
+  },
+  "output_root": "output/reviewer_revision/training",
+  "hyperparameter_config_by_architecture": {
+    "resnet1d": "configs/revision/resnet1d.json",
+    "inception_time": "configs/revision/inception_time.json",
+    "transformer": "configs/revision/transformer.json"
+  },
+  "readiness_declarations": {
+    "original_run_provenance_resolved": false,
+    "source_validation_tuning_policy_frozen": false,
+    "duplicate_audit_reviewed": false,
+    "waveform_quality_and_hdf5_membership_verified": false,
+    "compute_budget_measured": false
+  },
+  "checkpoint_selection": "source_validation_macro_auroc",
+  "target_test_tuning_allowed": false,
+  "reuse_original_seed": "Only if original configuration, split/mapping hashes and training provenance match the prospective design.",
+  "notes": "Prospective fixed-setting repeatability design using candidate configs derived from recovered source run metadata. Source-validation tuning history, omitted CLI settings, canonical lineage, data QC and compute budget remain unresolved. No training command is executed by revision_preflight.py."
+}

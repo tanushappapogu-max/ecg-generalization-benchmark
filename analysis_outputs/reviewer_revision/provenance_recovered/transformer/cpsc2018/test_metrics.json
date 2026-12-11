@@ -1,0 +1,15 @@
+{
+  "architecture": "transformer",
+  "dataset": "cpsc2018",
+  "task": "five_label",
+  "test_record_count": 688,
+  "test_macro_auroc": 0.9630472763232563,
+  "test_auroc_NSR": 0.9321108112051357,
+  "test_auroc_AFIB_AFL": 0.9790302960088051,
+  "test_auroc_IAVB": 0.9601709054834056,
+  "test_auroc_LBBB": 0.9594001004016064,
+  "test_auroc_RBBB": 0.9845242685173285,
+  "test_loss": 0.6222463083821673,
+  "checkpoint_path": "/content/drive/MyDrive/LSTS ECG Generalization Benchmark \u2014 START HERE/03_RESULTS_AND_MODEL_OUTPUTS/MASTER_COLAB_RUNS/full/01_FIVE_CLASS_CHECKPOINTS/transformer/cpsc2018/best_checkpoint.pt",
+  "status": "COMPLETE"
+}
