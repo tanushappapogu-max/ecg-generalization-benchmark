@@ -21,7 +21,7 @@
 
 <p>
   <a href="https://www3.cs.stonybrook.edu/~bibm2026/documents/Workshops/ws49/papers/S51224.pdf">
-    <img src="docs/assets/stanford.png" width="220" alt="Stanford University">
+    <img src="docs/assets/stanford.png" width="380" alt="Stanford University">
   </a>
 </p>
 
