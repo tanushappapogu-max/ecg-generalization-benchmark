@@ -21,7 +21,7 @@
 
 <p>
   <a href="https://www3.cs.stonybrook.edu/~bibm2026/documents/Workshops/ws49/papers/S51224.pdf">
-    <img src="https://identity.stanford.edu/wp-content/uploads/sites/3/2020/06/wordmark-full-nospace-red.png" width="260" alt="Stanford University">
+    <img src="docs/assets/stanford.png" width="220" alt="Stanford University">
   </a>
 </p>
 
